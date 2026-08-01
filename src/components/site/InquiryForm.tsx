@@ -40,9 +40,16 @@ export function InquiryForm({
       return;
     }
     setSubmitting(true);
+    const d = parsed.data;
     const { error } = await supabase.from("inquiries").insert({
       type,
-      ...parsed.data,
+      name: d.name,
+      email: d.email,
+      company: d.company || null,
+      phone: d.phone || null,
+      country: d.country || null,
+      quantity: d.quantity || null,
+      message: d.message || null,
       product_id: productId ?? null,
       product_name: productName ?? null,
     });
