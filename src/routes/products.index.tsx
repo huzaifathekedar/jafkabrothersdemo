@@ -10,7 +10,7 @@ import { categoriesQuery, productsQuery } from "@/lib/data";
 
 type ProductSearch = { category?: string };
 
-export const Route = createFileRoute("/products")({
+export const Route = createFileRoute("/products/")({
   validateSearch: (search: Record<string, unknown>): ProductSearch =>
     typeof search['category'] === "string" ? { category: search['category'] } : {},
   loader: async ({ context }) => {
