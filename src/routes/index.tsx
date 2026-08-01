@@ -1,24 +1,219 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowRight, ShieldCheck, Factory, Globe2, PackageCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SiteShell } from "@/components/site/SiteShell";
+import { ProductCard } from "@/components/site/ProductCard";
+import { useSiteSettings } from "@/components/site/useSiteSettings";
+import {
+  categoriesQuery,
+  certificationsQuery,
+  productsQuery,
+  testimonialsQuery,
+  settingsQuery,
+} from "@/lib/data";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(productsQuery),
+      context.queryClient.ensureQueryData(categoriesQuery),
+      context.queryClient.ensureQueryData(certificationsQuery),
+      context.queryClient.ensureQueryData(testimonialsQuery),
+      context.queryClient.ensureQueryData(settingsQuery),
+    ]);
+  },
+  head: () => ({
+    meta: [
+      { title: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports" },
+      {
+        name: "description",
+        content:
+          "ISO & CE certified manufacturer of industrial, medical, safety and household gloves. OEM and private label production for importers in the UAE and worldwide.",
+      },
+      {
+        property: "og:title",
+        content: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports",
+      },
+      {
+        property: "og:description",
+        content:
+          "ISO & CE certified glove manufacturing and export. Request a quote for industrial, medical and safety gloves.",
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const s = useSiteSettings();
+  const { data: products } = useSuspenseQuery(productsQuery);
+  const { data: categories } = useSuspenseQuery(categoriesQuery);
+  const { data: certifications } = useSuspenseQuery(certificationsQuery);
+  const { data: testimonials } = useSuspenseQuery(testimonialsQuery);
+
+  const featured = products.filter((p) => p.is_featured).slice(0, 4);
+  const countries = s.export_countries.split(",").map((c) => c.trim());
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteShell>
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img
+          src="/images/hero.jpg"
+          alt="Worker wearing coated industrial gloves on a glove production line"
+          width={1920}
+          height={1088}
+          className="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
+        <div className="container-page relative grid gap-10 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <p className="eyebrow">Manufacturer &amp; Exporter · Sialkot, Pakistan</p>
+            <h1 className="mt-4 text-4xl font-bold leading-[1.05] md:text-6xl">
+              Hand protection built to export standards.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed opacity-85">{s.tagline}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link to="/contact">
+                  Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/products">View Product Catalogue</Link>
+              </Button>
+            </div>
+          </div>
+          <dl className="grid grid-cols-2 gap-4 self-end">
+            {[
+              { label: "Years in business", value: `${s.years_in_business}+` },
+              { label: "Annual capacity", value: s.annual_capacity },
+              { label: "Export markets", value: `${countries.length}+ countries` },
+              { label: "Product lines", value: `${categories.length} categories` },
+            ].map((stat) => (
+              <div key={stat.label} className="border border-border/25 bg-card/5 p-4 backdrop-blur">
+                <dt className="text-[11px] uppercase tracking-[0.16em] opacity-70">{stat.label}</dt>
+                <dd className="mt-2 font-display text-xl font-bold">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-surface">
+        <div className="container-page flex flex-wrap items-center gap-x-10 gap-y-3 py-5">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Certified to
+          </span>
+          {certifications.map((c) => (
+            <span key={c.id} className="font-display text-sm font-semibold text-primary">
+              {c.name}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page py-16 md:py-20">
+        <div className="grid gap-8 md:grid-cols-4">
+          {[
+            {
+              icon: Factory,
+              title: "In-house manufacturing",
+              body: "Cutting, stitching, dipping, finishing and packing under one roof with full batch traceability.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Certified compliance",
+              body: "ISO 9001, ISO 13485, CE, FDA and EN 388 documentation supplied with every shipment.",
+            },
+            {
+              icon: PackageCheck,
+              title: "OEM & private label",
+              body: "Custom colours, logos, hang tags and retail-ready packaging for your brand.",
+            },
+            {
+              icon: Globe2,
+              title: "Export logistics",
+              body: "FOB, CFR and DDP shipping with consolidated documentation for GCC importers.",
+            },
+          ].map((item) => (
+            <div key={item.title}>
+              <item.icon className="h-7 w-7 text-accent" aria-hidden />
+              <h3 className="mt-4 font-display text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-surface py-16 md:py-20">
+        <div className="container-page">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Featured range</p>
+              <h2 className="mt-2 text-2xl font-bold md:text-3xl">Best-selling export lines</h2>
+            </div>
+            <Button asChild variant="outline">
+              <Link to="/products">All products</Link>
+            </Button>
+          </div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featured.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-16 md:py-20">
+        <p className="eyebrow">Categories</p>
+        <h2 className="mt-2 text-2xl font-bold md:text-3xl">Manufacturing across five glove lines</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {categories.map((c) => (
+            <Link
+              key={c.id}
+              to="/products"
+              search={{ category: c.slug }}
+              className="surface-panel p-5 transition-shadow hover:shadow-lift"
+            >
+              <h3 className="font-display text-base font-semibold">{c.name}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{c.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-ink py-16 text-ink-foreground md:py-20">
+        <div className="container-page grid gap-10 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Client feedback</p>
+            <h2 className="mt-2 text-2xl font-bold md:text-3xl">Trusted by importers and PPE brands</h2>
+            <ul className="mt-6 space-y-5">
+              {testimonials.map((t) => (
+                <li key={t.id} className="border-l-2 border-accent pl-4">
+                  <p className="text-sm leading-relaxed opacity-90">“{t.quote}”</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.14em] opacity-70">
+                    {t.client_name} · {t.company} · {t.country}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow">Export markets</p>
+            <h2 className="mt-2 text-2xl font-bold md:text-3xl">Shipping from Karachi port worldwide</h2>
+            <ul className="mt-6 grid grid-cols-2 gap-2 text-sm opacity-90">
+              {countries.map((c) => (
+                <li key={c} className="border border-border/25 px-3 py-2">
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <Button asChild className="mt-8">
+              <Link to="/contact">Discuss your requirement</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </SiteShell>
   );
 }
