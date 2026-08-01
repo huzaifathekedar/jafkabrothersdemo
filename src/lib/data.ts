@@ -190,6 +190,10 @@ export const settingsQuery = queryOptions({
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   company_name: "Jafka Brothers",
+  tagline: "Precision-engineered hand protection, manufactured in Pakistan for global export.",
+  export_countries:
+    "United Arab Emirates, Saudi Arabia, Qatar, Oman, Kuwait, United Kingdom, Germany, United States",
+  catalog_pdf_url: "",
   sales_email: "sales@jafkabrothers.com",
   phone: "+92 300 000 0000",
   whatsapp: "923000000000",
