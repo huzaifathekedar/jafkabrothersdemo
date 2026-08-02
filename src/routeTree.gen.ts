@@ -27,6 +27,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as AdminInquiriesRouteImport } from './routes/admin/inquiries'
+import { Route as AdminMediaRouteImport } from './routes/admin/media'
 import { Route as AdminSiteSettingsRouteImport } from './routes/admin/site-settings'
 import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -126,6 +127,11 @@ const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
   path: '/inquiries',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMediaRoute = AdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminSiteSettingsRoute = AdminSiteSettingsRouteImport.update({
   id: '/site-settings',
   path: '/site-settings',
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByTo {
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
+  '/admin/media': typeof AdminMediaRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/content'
     | '/admin/inquiries'
+    | '/admin/media'
     | '/admin/site-settings'
     | '/admin/staff'
     | '/blog/$slug'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/content'
     | '/admin/inquiries'
+    | '/admin/media'
     | '/admin/site-settings'
     | '/admin/staff'
     | '/blog/$slug'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/admin/categories'
     | '/admin/content'
     | '/admin/inquiries'
+    | '/admin/media'
     | '/admin/site-settings'
     | '/admin/staff'
     | '/blog/$slug'
@@ -486,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminInquiriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/media': {
+      id: '/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AdminMediaRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/site-settings': {
       id: '/admin/site-settings'
       path: '/site-settings'
@@ -549,6 +568,7 @@ interface AdminRouteChildren {
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminContentRoute: typeof AdminContentRoute
   AdminInquiriesRoute: typeof AdminInquiriesRoute
+  AdminMediaRoute: typeof AdminMediaRoute
   AdminSiteSettingsRoute: typeof AdminSiteSettingsRoute
   AdminStaffRoute: typeof AdminStaffRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -560,6 +580,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminContentRoute: AdminContentRoute,
   AdminInquiriesRoute: AdminInquiriesRoute,
+  AdminMediaRoute: AdminMediaRoute,
   AdminSiteSettingsRoute: AdminSiteSettingsRoute,
   AdminStaffRoute: AdminStaffRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -592,3 +613,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
