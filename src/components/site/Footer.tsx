@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
+import { useAuth } from "@/lib/auth";
 
 export function Footer() {
   const s = useSiteSettings();
+  const { isAuthenticated, signOut } = useAuth();
   const year = new Date().getFullYear();
 
   return (
