@@ -60,5 +60,3 @@ export const getMyRole = createServerFn({ method: "GET" })
     if (error) return { role: null as string | null };
     return { role: data.role as string };
   });
-
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
