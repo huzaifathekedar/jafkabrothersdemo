@@ -1,32 +1,38 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { Database } from "@/integrations/supabase/types";
 
-// Helpers
 function handleError(error: { message: string } | null) {
   if (error) throw new Error(error.message);
+}
+
+function clean<T extends Record<string, unknown>>(obj: T): T {
+  const out = { ...obj };
+  for (const key of Object.keys(out)) {
+    if (out[key] === undefined) delete out[key];
+  }
+  return out;
 }
 
 // Products
 const productSchema = z.object({
   id: z.string().uuid().optional(),
-  category_id: z.string().uuid().nullable().optional(),
+  category_id: z.string().uuid().nullable().default(null),
   name: z.string().min(1),
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/i),
-  short_description: z.string().nullable().optional(),
-  description: z.string().nullable().optional(),
+  short_description: z.string().nullable().default(null),
+  description: z.string().nullable().default(null),
   images: z.array(z.string()).default([]),
-  video_url: z.string().nullable().optional(),
-  material: z.string().nullable().optional(),
+  video_url: z.string().nullable().default(null),
+  material: z.string().nullable().default(null),
   sizes: z.array(z.string()).default([]),
   colors: z.array(z.string()).default([]),
-  thickness: z.string().nullable().optional(),
-  weight: z.string().nullable().optional(),
+  thickness: z.string().nullable().default(null),
+  weight: z.string().nullable().default(null),
   certifications: z.array(z.string()).default([]),
-  packaging: z.string().nullable().optional(),
-  moq: z.string().nullable().optional(),
-  lead_time: z.string().nullable().optional(),
+  packaging: z.string().nullable().default(null),
+  moq: z.string().nullable().default(null),
+  lead_time: z.string().nullable().default(null),
   oem_available: z.boolean().default(true),
   is_featured: z.boolean().default(false),
   is_new: z.boolean().default(false),
@@ -39,7 +45,7 @@ export const upsertProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => productSchema.parse(data))
   .handler(async ({ data, context }) => {
-    const { id, ...rest } = data;
+    const { id, ...rest } = clean(data);
     if (id) {
       const { error } = await context.supabase.from("products").update(rest).eq("id", id);
       handleError(error);
@@ -64,8 +70,8 @@ const categorySchema = z.object({
   id: z.string().uuid().optional(),
   name: z.string().min(1),
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/i),
-  description: z.string().nullable().optional(),
-  image_url: z.string().nullable().optional(),
+  description: z.string().nullable().default(null),
+  image_url: z.string().nullable().default(null),
   sort_order: z.number().default(0),
 });
 
@@ -73,7 +79,7 @@ export const upsertCategory = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => categorySchema.parse(data))
   .handler(async ({ data, context }) => {
-    const { id, ...rest } = data;
+    const { id, ...rest } = clean(data);
     if (id) {
       const { error } = await context.supabase.from("categories").update(rest).eq("id", id);
       handleError(error);
@@ -97,14 +103,14 @@ export const deleteCategory = createServerFn({ method: "POST" })
 const inquiryStatusSchema = z.object({
   id: z.string().uuid(),
   status: z.string().min(1),
-  notes: z.string().nullable().optional(),
+  notes: z.string().nullable().default(null),
 });
 
 export const updateInquiry = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => inquiryStatusSchema.parse(data))
   .handler(async ({ data, context }) => {
-    const { id, ...rest } = data;
+    const { id, ...rest } = clean(data);
     const { error } = await context.supabase.from("inquiries").update(rest).eq("id", id);
     handleError(error);
     return { success: true };
@@ -132,70 +138,74 @@ export const updateSiteSettings = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-// Content tables (testimonials, faqs, gallery_items, industries, certifications, blog_posts)
-const contentSchemas: Record<
-  string,
-  z.ZodType<Record<string, unknown>>
-> = {
+// Content tables
+const contentTableSchema = z.enum([
+  "testimonials",
+  "faqs",
+  "gallery_items",
+  "industries",
+  "certifications",
+  "blog_posts",
+]);
+
+const contentSchemas: Record<z.infer<typeof contentTableSchema>, z.ZodType<Record<string, unknown>>> = {
   testimonials: z.object({
     id: z.string().uuid().optional(),
     client_name: z.string().min(1),
-    company: z.string().nullable().optional(),
-    country: z.string().nullable().optional(),
+    company: z.string().nullable().default(null),
+    country: z.string().nullable().default(null),
     quote: z.string().min(1),
-    avatar_url: z.string().nullable().optional(),
+    avatar_url: z.string().nullable().default(null),
     sort_order: z.number().default(0),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
   faqs: z.object({
     id: z.string().uuid().optional(),
     question: z.string().min(1),
     answer: z.string().min(1),
     sort_order: z.number().default(0),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
   gallery_items: z.object({
     id: z.string().uuid().optional(),
-    title: z.string().nullable().optional(),
+    title: z.string().nullable().default(null),
     category: z.string().min(1).default("factory"),
     image_url: z.string().min(1),
     sort_order: z.number().default(0),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
   industries: z.object({
     id: z.string().uuid().optional(),
     name: z.string().min(1),
-    description: z.string().nullable().optional(),
-    icon: z.string().nullable().optional(),
-    image_url: z.string().nullable().optional(),
+    description: z.string().nullable().default(null),
+    icon: z.string().nullable().default(null),
+    image_url: z.string().nullable().default(null),
     sort_order: z.number().default(0),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
   certifications: z.object({
     id: z.string().uuid().optional(),
     name: z.string().min(1),
-    issuer: z.string().nullable().optional(),
-    description: z.string().nullable().optional(),
-    logo_url: z.string().nullable().optional(),
-    pdf_url: z.string().nullable().optional(),
+    issuer: z.string().nullable().default(null),
+    description: z.string().nullable().default(null),
+    logo_url: z.string().nullable().default(null),
+    pdf_url: z.string().nullable().default(null),
     sort_order: z.number().default(0),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
   blog_posts: z.object({
     id: z.string().uuid().optional(),
     title: z.string().min(1),
     slug: z.string().min(1).regex(/^[a-z0-9-]+$/i),
-    excerpt: z.string().nullable().optional(),
-    content: z.string().nullable().optional(),
-    cover_image: z.string().nullable().optional(),
-    author: z.string().nullable().optional(),
+    excerpt: z.string().nullable().default(null),
+    content: z.string().nullable().default(null),
+    cover_image: z.string().nullable().default(null),
+    author: z.string().nullable().default(null),
     is_published: z.boolean().default(true),
-  }) as unknown as z.ZodType<Record<string, unknown>>,
+  }),
 };
-
-const allowedTables = Object.keys(contentSchemas) as (keyof Database["public"]["Tables"])[];
 
 export const upsertContentRow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) =>
     z
       .object({
-        table: z.enum(["testimonials", "faqs", "gallery_items", "industries", "certifications", "blog_posts"]),
+        table: contentTableSchema,
         row: z.record(z.any()),
       })
       .parse(data),
@@ -203,7 +213,7 @@ export const upsertContentRow = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const schema = contentSchemas[data.table];
     const parsed = schema.parse(data.row);
-    const { id, ...rest } = parsed;
+    const { id, ...rest } = clean(parsed);
     if (id) {
       const { error } = await context.supabase.from(data.table).update(rest).eq("id", id as string);
       handleError(error);
@@ -219,7 +229,7 @@ export const deleteContentRow = createServerFn({ method: "POST" })
   .inputValidator((data) =>
     z
       .object({
-        table: z.enum(["testimonials", "faqs", "gallery_items", "industries", "certifications", "blog_posts"]),
+        table: contentTableSchema,
         id: z.string().uuid(),
       })
       .parse(data),
@@ -240,7 +250,6 @@ export const assignRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => roleSchema.parse(data))
   .handler(async ({ data, context }) => {
-    // Only owners can assign roles
     const { data: isOwner } = await context.supabase.rpc("has_role", {
       _user_id: context.userId,
       _role: "owner",
