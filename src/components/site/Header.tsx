@@ -23,6 +23,7 @@ const NAV = [
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const settings = useSiteSettings();
+  const { isAuthenticated, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
   return (
