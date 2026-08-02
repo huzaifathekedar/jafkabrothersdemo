@@ -176,7 +176,7 @@ function ContentManager({ table }: { table: TableKey }) {
     setSubmitting(true);
     try {
       await save({ data: { table, row: editing } });
-      toast.success(editing.id ? "Updated." : "Created.");
+      toast.success(editing["id"] ? "Updated." : "Created.");
       setEditing(null);
       navigate({ to: "/admin/content" });
     } catch (err) {
@@ -211,7 +211,7 @@ function ContentManager({ table }: { table: TableKey }) {
       {editing ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">{editing.id ? "Edit" : "New"}</CardTitle>
+            <CardTitle className="text-base">{editing["id"] ? "Edit" : "New"}</CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2">
@@ -252,7 +252,7 @@ function ContentManager({ table }: { table: TableKey }) {
               ))}
               <div className="flex gap-2 md:col-span-2">
                 <Button type="submit" disabled={submitting}>
-                  {submitting ? "Saving…" : editing.id ? "Update" : "Create"}
+                  {submitting ? "Saving…" : editing["id"] ? "Update" : "Create"}
                 </Button>
                 <Button type="button" variant="outline" onClick={() => setEditing(null)}>
                   Cancel
@@ -278,7 +278,7 @@ function ContentManager({ table }: { table: TableKey }) {
             </thead>
             <tbody className="divide-y divide-border">
               {rows.map((row) => (
-                <tr key={String(row.id)}>
+                <tr key={String(row["id"])}>
                   {displayFields.map((f) => (
                     <td key={f.key} className="px-4 py-3">
                       {String(row[f.key as keyof typeof row] ?? "—").slice(0, 60)}
@@ -289,7 +289,7 @@ function ContentManager({ table }: { table: TableKey }) {
                       <Button variant="ghost" size="icon" onClick={() => startEdit(row as Record<string, unknown>)}>
                         <Pencil className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" onClick={() => handleDelete(String(row.id))}>
+                      <Button variant="ghost" size="icon" onClick={() => handleDelete(String(row["id"]))}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
