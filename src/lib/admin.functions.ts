@@ -212,14 +212,14 @@ export const upsertContentRow = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const schema = contentSchemas[data.table];
-    const parsed = schema.parse(data.row);
+    const parsed = schema.parse(data.row) as Record<string, any>;
     const { id, ...rest } = clean(parsed);
     if (id) {
-      const { error } = await context.supabase.from(data.table).update(rest).eq("id", id as string);
+      const { error } = await context.supabase.from(data.table).update(rest as any).eq("id", id as string);
       handleError(error);
       return { id };
     }
-    const { data: inserted, error } = await context.supabase.from(data.table).insert(rest).select("id").single();
+    const { data: inserted, error } = await context.supabase.from(data.table).insert(rest as any).select("id").single();
     handleError(error);
     return { id: inserted!.id };
   });
