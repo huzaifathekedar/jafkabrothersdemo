@@ -241,6 +241,38 @@ export const deleteContentRow = createServerFn({ method: "POST" })
   });
 
 // Staff / roles
+export const listStaff = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: isOwner } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "owner",
+    });
+    if (!isOwner) throw new Error("Only owners can view staff.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [{ data: profiles, error: profilesError }, { data: roles, error: rolesError }] = await Promise.all([
+      supabaseAdmin.from("profiles").select("id, full_name, email"),
+      supabaseAdmin.from("user_roles").select("id, user_id, role"),
+    ]);
+    handleError(profilesError);
+    handleError(rolesError);
+
+    const roleMap = new Map<string, { roleId: string; role: string }[]>();
+    for (const role of (roles ?? []) as { id: string; user_id: string; role: string }[]) {
+      const list = roleMap.get(role.user_id) ?? [];
+      list.push({ roleId: role.id, role: role.role });
+      roleMap.set(role.user_id, list);
+    }
+
+    return (profiles ?? []).map((p: { id: string; full_name: string | null; email: string | null }) => ({
+      user_id: p.id,
+      full_name: p.full_name,
+      email: p.email,
+      roles: roleMap.get(p.id) ?? [],
+    }));
+  });
+
 const roleSchema = z.object({
   user_id: z.string().uuid(),
   role: z.enum(["owner", "staff", "dealer"]),
