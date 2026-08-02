@@ -129,9 +129,20 @@ export function Footer() {
           <span>
             © {year} {s.company_name}. All rights reserved.
           </span>
-          <Link to="/auth" className="hover:underline">
-            Staff Login
-          </Link>
+          {isAuthenticated ? (
+            <div className="flex items-center gap-4">
+              <Link to="/admin" className="hover:underline">
+                Dashboard
+              </Link>
+              <button onClick={signOut} className="hover:underline">
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link to="/auth" className="hover:underline">
+              Staff Login
+            </Link>
+          )}
         </div>
       </div>
     </footer>
