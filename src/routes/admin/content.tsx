@@ -151,7 +151,7 @@ function ContentManager({ table }: { table: TableKey }) {
   const save = useServerFn(upsertContentRow);
   const remove = useServerFn(deleteContentRow);
   const query = queryForTable(table);
-  const { data: rows } = useSuspenseQuery(query);
+  const { data: rows } = useSuspenseQuery(query as any);
 
   const [editing, setEditing] = useState<Record<string, unknown> | null>(null);
   const [submitting, setSubmitting] = useState(false);

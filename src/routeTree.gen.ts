@@ -22,6 +22,7 @@ import { Route as ManufacturingRouteImport } from './routes/manufacturing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
+import { Route as AdminContentRouteImport } from './routes/admin/content'
 import { Route as AdminInquiriesRouteImport } from './routes/admin/inquiries'
 import { Route as AdminSiteSettingsRouteImport } from './routes/admin/site-settings'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
@@ -94,6 +95,11 @@ const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminContentRoute = AdminContentRouteImport.update({
+  id: '/content',
+  path: '/content',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminInquiriesRoute = AdminInquiriesRouteImport.update({
   id: '/inquiries',
   path: '/inquiries',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/manufacturing': typeof ManufacturingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/manufacturing': typeof ManufacturingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/manufacturing': typeof ManufacturingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/content': typeof AdminContentRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/site-settings': typeof AdminSiteSettingsRoute
   '/products/$slug': typeof ProductsSlugRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/reset-password'
     | '/admin/categories'
+    | '/admin/content'
     | '/admin/inquiries'
     | '/admin/site-settings'
     | '/products/$slug'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/reset-password'
     | '/admin/categories'
+    | '/admin/content'
     | '/admin/inquiries'
     | '/admin/site-settings'
     | '/products/$slug'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/reset-password'
     | '/admin/categories'
+    | '/admin/content'
     | '/admin/inquiries'
     | '/admin/site-settings'
     | '/products/$slug'
@@ -362,6 +374,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCategoriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/content': {
+      id: '/admin/content'
+      path: '/content'
+      fullPath: '/admin/content'
+      preLoaderRoute: typeof AdminContentRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/inquiries': {
       id: '/admin/inquiries'
       path: '/inquiries'
@@ -409,6 +428,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminContentRoute: typeof AdminContentRoute
   AdminInquiriesRoute: typeof AdminInquiriesRoute
   AdminSiteSettingsRoute: typeof AdminSiteSettingsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -418,6 +438,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminContentRoute: AdminContentRoute,
   AdminInquiriesRoute: AdminInquiriesRoute,
   AdminSiteSettingsRoute: AdminSiteSettingsRoute,
   AdminIndexRoute: AdminIndexRoute,
