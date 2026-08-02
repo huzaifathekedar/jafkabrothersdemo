@@ -56,6 +56,7 @@ export type Inquiry = {
   country: string | null;
   quantity: string | null;
   message: string | null;
+  product_id: string | null;
   product_name: string | null;
   status: string;
   notes: string | null;
