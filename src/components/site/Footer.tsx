@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
+import { useAuth } from "@/lib/auth";
 
 export function Footer() {
   const s = useSiteSettings();
+  const { isAuthenticated, signOut } = useAuth();
   const year = new Date().getFullYear();
 
   return (
@@ -127,9 +129,20 @@ export function Footer() {
           <span>
             © {year} {s.company_name}. All rights reserved.
           </span>
-          <Link to="/auth" className="hover:underline">
-            Staff Login
-          </Link>
+          {isAuthenticated ? (
+            <div className="flex items-center gap-4">
+              <Link to="/admin" className="hover:underline">
+                Dashboard
+              </Link>
+              <button onClick={signOut} className="hover:underline">
+                Sign out
+              </button>
+            </div>
+          ) : (
+            <Link to="/auth" className="hover:underline">
+              Staff Login
+            </Link>
+          )}
         </div>
       </div>
     </footer>

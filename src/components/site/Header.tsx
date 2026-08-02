@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, Mail } from "lucide-react";
+import { Menu, Phone, Mail, LayoutDashboard, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useLanguage, LANGUAGES, type LanguageCode } from "@/lib/i18n";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
+import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { to: "/", key: "nav.home" },
@@ -22,6 +23,7 @@ const NAV = [
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const settings = useSiteSettings();
+  const { isAuthenticated, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
   return (
@@ -74,6 +76,20 @@ export function Header() {
             <Button asChild size="sm" className="hidden sm:inline-flex">
               <Link to="/contact">{t("cta.quote")}</Link>
             </Button>
+            {isAuthenticated ? (
+              <>
+                <Button asChild size="sm" variant="outline" className="hidden sm:inline-flex">
+                  <Link to="/admin">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    Admin
+                  </Link>
+                </Button>
+                <Button size="sm" variant="ghost" onClick={signOut} className="hidden sm:inline-flex">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Sign out
+                </Button>
+              </>
+            ) : null}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button variant="outline" size="icon" className="xl:hidden" aria-label="Open menu">
@@ -94,6 +110,26 @@ export function Header() {
                       {t(item.key)}
                     </Link>
                   ))}
+                  {isAuthenticated ? (
+                    <>
+                      <Link
+                        to="/admin"
+                        onClick={() => setOpen(false)}
+                        className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                      >
+                        Admin
+                      </Link>
+                      <button
+                        onClick={() => {
+                          setOpen(false);
+                          signOut();
+                        }}
+                        className="rounded-sm px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
+                      >
+                        Sign out
+                      </button>
+                    </>
+                  ) : null}
                 </nav>
               </SheetContent>
             </Sheet>
