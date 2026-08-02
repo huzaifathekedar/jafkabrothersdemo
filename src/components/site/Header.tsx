@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, Mail } from "lucide-react";
+import { Menu, Phone, Mail, LayoutDashboard, LogOut } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useLanguage, LANGUAGES, type LanguageCode } from "@/lib/i18n";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
+import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { to: "/", key: "nav.home" },
