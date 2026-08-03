@@ -5,6 +5,13 @@ import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   LayoutDashboard,
   Package,
   Layers,
@@ -15,6 +22,8 @@ import {
   FileText,
   Image,
   Users,
+  UserCircle,
+  Shield,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
