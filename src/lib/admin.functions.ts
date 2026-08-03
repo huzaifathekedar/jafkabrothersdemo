@@ -433,6 +433,7 @@ export const transferOwnership = createServerFn({ method: "POST" })
       .eq("role", "owner");
     handleError(findError);
     if (!currentOwnerRoles || currentOwnerRoles.length === 0) throw new Error("Current owner role not found.");
+    const ownerRoleId = currentOwnerRoles[0]!.id;
 
     const { error: insertError } = await supabaseAdmin.from("user_roles").insert({
       user_id: data.new_owner_user_id,
@@ -440,10 +441,7 @@ export const transferOwnership = createServerFn({ method: "POST" })
     });
     handleError(insertError);
 
-    const { error: deleteError } = await supabaseAdmin
-      .from("user_roles")
-      .delete()
-      .eq("id", currentOwnerRoles[0].id);
+    const { error: deleteError } = await supabaseAdmin.from("user_roles").delete().eq("id", ownerRoleId);
     handleError(deleteError);
 
     return { success: true };
