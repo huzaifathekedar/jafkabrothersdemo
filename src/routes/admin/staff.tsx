@@ -36,7 +36,7 @@ function StaffPage() {
   });
 
   const [selectedUser, setSelectedUser] = useState<string>("");
-  const [selectedRole, setSelectedRole] = useState<string>(staff");
+  const [selectedRole, setSelectedRole] = useState<string>("staff");
   const [transferTarget, setTransferTarget] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [transferring, setTransferring] = useState(false);
