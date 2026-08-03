@@ -54,7 +54,7 @@ function AccountSettingsPage() {
     setLoadingProfile(true);
     try {
       await updateProfileFn({ data: { full_name: fullName.trim() } });
-      await refreshUser();
+      await refresh();
       toast.success("Profile updated.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not update profile.");
@@ -69,7 +69,7 @@ function AccountSettingsPage() {
     setLoadingEmail(true);
     try {
       await updateEmailFn({ data: { email: email.trim() } });
-      await refreshUser();
+      await refresh();
       toast.success("Email updated. You may need to confirm the new address if prompted.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not update email.");
