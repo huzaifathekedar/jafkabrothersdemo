@@ -23,7 +23,7 @@ export const Route = createFileRoute("/admin/account")({
 });
 
 function AccountSettingsPage() {
-  const { user, refreshUser } = useAuth();
+  const { user, refresh } = useAuth();
   const navigate = useNavigate();
 
   const updateProfileFn = useServerFn(updateProfile);
