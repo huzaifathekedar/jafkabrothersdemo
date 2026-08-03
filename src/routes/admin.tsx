@@ -78,6 +78,30 @@ function AdminLayout() {
     </nav>
   );
 
+  const userMenu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" className="w-full justify-start gap-2">
+          <UserCircle className="h-4 w-4" />
+          <span className="truncate">{user?.email ?? "Staff"}</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-56">
+        <DropdownMenuItem asChild>
+          <Link to="/admin/account" className="cursor-pointer">
+            <Shield className="mr-2 h-4 w-4" />
+            Account settings
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={signOut} className="cursor-pointer text-destructive focus:text-destructive">
+          <LogOut className="mr-2 h-4 w-4" />
+          Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
   return (
     <div className="flex min-h-screen bg-background">
       {/* Desktop sidebar */}
@@ -88,40 +112,35 @@ function AdminLayout() {
           </Link>
         </div>
         <div className="flex-1 overflow-auto py-4">{renderNav()}</div>
-        <div className="border-t border-border p-4">
-          <div className="mb-3 truncate text-sm font-medium">{user?.email ?? "Staff"}</div>
-          <Button variant="outline" className="w-full justify-start gap-2" onClick={signOut}>
-            <LogOut className="h-4 w-4" />
-            Sign out
-          </Button>
-        </div>
+        <div className="border-t border-border p-4">{userMenu}</div>
       </aside>
 
-      {/* Mobile header */}
+      {/* Mobile + desktop top header */}
       <div className="flex flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-border px-4 lg:hidden">
-          <Link to="/" className="font-display text-lg font-bold text-foreground">
+        <header className="flex h-16 items-center justify-between border-b border-border px-4 lg:px-8">
+          <Link to="/" className="font-display text-lg font-bold text-foreground lg:hidden">
             Jafka Brothers
           </Link>
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-64 p-0">
-              <div className="flex h-16 items-center border-b border-border px-6">
-                <span className="font-display text-lg font-bold">Jafka Brothers</span>
-              </div>
-              <div className="py-4">{renderNav()}</div>
-              <div className="border-t border-border p-4">
-                <Button variant="outline" className="w-full justify-start gap-2" onClick={signOut}>
-                  <LogOut className="h-4 w-4" />
-                  Sign out
+          <div className="hidden items-center gap-4 lg:flex">
+            <h1 className="font-display text-lg font-bold text-foreground">Admin</h1>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="hidden w-56 lg:block">{userMenu}</div>
+            <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden">
+                  <Menu className="h-5 w-5" />
                 </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-64 p-0">
+                <div className="flex h-16 items-center border-b border-border px-6">
+                  <span className="font-display text-lg font-bold">Jafka Brothers</span>
+                </div>
+                <div className="py-4">{renderNav()}</div>
+                <div className="border-t border-border p-4">{userMenu}</div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </header>
 
         <main className="flex-1 overflow-auto p-4 md:p-8">
