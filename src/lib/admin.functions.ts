@@ -310,3 +310,139 @@ export const removeRole = createServerFn({ method: "POST" })
     handleError(error);
     return { success: true };
   });
+
+// Account management
+const updateProfileSchema = z.object({
+  full_name: z.string().min(2).max(100),
+});
+
+export const updateProfile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => updateProfileSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("profiles")
+      .update({ full_name: data.full_name })
+      .eq("id", context.userId);
+    handleError(error);
+    return { success: true };
+  });
+
+const updateEmailSchema = z.object({
+  email: z.string().email(),
+});
+
+export const updateEmail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => updateEmailSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.auth.admin.updateUserById(context.userId, {
+      email: data.email,
+    });
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1),
+  newPassword: z.string().min(8),
+});
+
+export const changePassword = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => changePasswordSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    // Verify current password by attempting a sign-in with the existing email claim.
+    const { data: userData, error: userError } = await supabaseAdmin.auth.admin.getUserById(context.userId);
+    if (userError || !userData.user?.email) throw new Error("Could not verify account.");
+
+    const { error: signInError } = await supabaseAdmin.auth.signInWithPassword({
+      email: userData.user.email,
+      password: data.currentPassword,
+    });
+    if (signInError) throw new Error("Current password is incorrect.");
+
+    const { error } = await supabaseAdmin.auth.admin.updateUserById(context.userId, {
+      password: data.newPassword,
+    });
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+const deleteUserSchema = z.object({
+  user_id: z.string().uuid(),
+});
+
+export const deleteUserAccount = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => deleteUserSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { data: isOwner } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "owner",
+    });
+    if (!isOwner) throw new Error("Only owners can delete accounts.");
+
+    if (data.user_id === context.userId) throw new Error("You cannot delete your own account from here.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    // Ensure at least one owner remains after deletion.
+    const { data: owners, error: ownersError } = await supabaseAdmin
+      .from("user_roles")
+      .select("user_id")
+      .eq("role", "owner");
+    handleError(ownersError);
+    const ownerRows = owners ?? [];
+    if (ownerRows.length < 1) throw new Error("No owners found.");
+    const firstOwner = ownerRows[0]!;
+    if (ownerRows.length === 1 && firstOwner.user_id === data.user_id) {
+      throw new Error("Cannot delete the only owner account. Transfer ownership first.");
+    }
+
+    const { error } = await supabaseAdmin.auth.admin.deleteUser(data.user_id);
+    if (error) throw new Error(error.message);
+    return { success: true };
+  });
+
+const transferOwnershipSchema = z.object({
+  new_owner_user_id: z.string().uuid(),
+});
+
+export const transferOwnership = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => transferOwnershipSchema.parse(data))
+  .handler(async ({ data, context }) => {
+    const { data: isOwner } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "owner",
+    });
+    if (!isOwner) throw new Error("Only owners can transfer ownership.");
+
+    if (data.new_owner_user_id === context.userId) throw new Error("You are already the owner.");
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: currentOwnerRoles, error: findError } = await supabaseAdmin
+      .from("user_roles")
+      .select("id")
+      .eq("user_id", context.userId)
+      .eq("role", "owner");
+    handleError(findError);
+    if (!currentOwnerRoles || currentOwnerRoles.length === 0) throw new Error("Current owner role not found.");
+    const ownerRoleId = currentOwnerRoles[0]!.id;
+
+    const { error: insertError } = await supabaseAdmin.from("user_roles").insert({
+      user_id: data.new_owner_user_id,
+      role: "owner",
+    });
+    handleError(insertError);
+
+    const { error: deleteError } = await supabaseAdmin.from("user_roles").delete().eq("id", ownerRoleId);
+    handleError(deleteError);
+
+    return { success: true };
+  });
