@@ -396,8 +396,9 @@ export const deleteUserAccount = createServerFn({ method: "POST" })
       .select("user_id")
       .eq("role", "owner");
     handleError(ownersError);
-    if ((owners ?? []).length < 1) throw new Error("No owners found.");
-    if ((owners ?? []).length === 1 && owners![0].user_id === data.user_id) {
+    const ownerRows = owners ?? [];
+    if (ownerRows.length < 1) throw new Error("No owners found.");
+    if (ownerRows.length === 1 && ownerRows[0].user_id === data.user_id) {
       throw new Error("Cannot delete the only owner account. Transfer ownership first.");
     }
 
