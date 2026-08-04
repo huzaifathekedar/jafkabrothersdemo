@@ -123,7 +123,7 @@ function Home() {
             {
               icon: ShieldCheck,
               title: "Certified compliance",
-              body: "ISO 9001, ISO 13485, CE, FDA and EN 388 documentation supplied with every shipment.",
+              body: "ISO 9001, CE, EN 388 and EN 407 documentation supplied with every shipment.",
             },
             {
               icon: PackageCheck,

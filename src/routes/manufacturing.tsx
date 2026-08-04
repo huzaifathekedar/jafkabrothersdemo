@@ -17,7 +17,7 @@ const STEPS = [
   },
   {
     title: "Curing & finishing",
-    body: "Controlled curing ovens, leaching and chlorination for medical lines, followed by tumbling and trimming.",
+    body: "Controlled curing ovens and coating lines for dipped industrial gloves, followed by tumbling and trimming.",
   },
   {
     title: "Quality inspection",
@@ -93,7 +93,7 @@ function Manufacturing() {
           {[
             ["12,000,000 pairs", "Annual production capacity"],
             ["6 production lines", "Leather, coated, disposable and household"],
-            ["AQL 1.5 / 2.5", "Inspection levels for medical and industrial lines"],
+            ["AQL 1.5 / 2.5", "Inspection levels across all industrial glove lines"],
           ].map(([value, label]) => (
             <div key={label} className="border-l-2 border-accent pl-4">
               <div className="font-display text-2xl font-bold">{value}</div>

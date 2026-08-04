@@ -80,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jafka Brothers — Hand Glove Manufacturer & Exporter" },
+      { title: "JAFKA Brothers — Industrial Safety Gloves Supplier" },
       {
         name: "description",
         content:
-          "Jafka Brothers manufactures industrial, medical, safety, household and fashion gloves in Pakistan for export to the UAE and worldwide.",
+          "JAFKA Brothers supplies and manufactures industrial safety gloves for the UAE and international markets.",
       },
-      { name: "author", content: "Jafka Brothers" },
-      { property: "og:site_name", content: "Jafka Brothers" },
+      { name: "author", content: "JAFKA Brothers" },
+      { property: "og:site_name", content: "JAFKA Brothers" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

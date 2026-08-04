@@ -21,16 +21,16 @@ export const Route = createFileRoute("/products/")({
   },
   head: () => ({
     meta: [
-      { title: "Glove Product Catalogue | Industrial, Medical & Safety | Jafka Brothers" },
+      { title: "Safety Glove Catalogue | Oil & Gas, Mechanix, Multi-Purpose | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "Browse our export glove catalogue: industrial leather, nitrile coated, medical examination, cut-resistant, household and fashion gloves. Filter by category, material and certification.",
+          "Browse our safety glove catalogue: oil & gas / heavy industrial, mechanix, multi-purpose and gym & fitness gloves. Filter by category, material and certification.",
       },
       { property: "og:title", content: "Glove Product Catalogue | Jafka Brothers" },
       {
         property: "og:description",
-        content: "Filterable catalogue of industrial, medical, safety, household and fashion gloves.",
+        content: "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves.",
       },
     ],
   }),

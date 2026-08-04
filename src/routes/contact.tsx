@@ -9,16 +9,16 @@ export const Route = createFileRoute("/contact")({
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
   head: () => ({
     meta: [
-      { title: "Contact & Request a Quote | Jafka Brothers Gloves" },
+      { title: "Contact & Request a Quote | JAFKA Brothers Gloves" },
       {
         name: "description",
         content:
-          "Contact our export sales team for glove pricing, samples and OEM enquiries. Phone, WhatsApp, email and factory address in Sialkot, Pakistan.",
+          "Contact our Dubai sales team for glove pricing, samples and OEM enquiries. Phone, WhatsApp, email and working hours.",
       },
-      { property: "og:title", content: "Contact Jafka Brothers" },
+      { property: "og:title", content: "Contact JAFKA Brothers" },
       {
         property: "og:description",
-        content: "Request a quote for industrial, medical and safety gloves.",
+        content: "Request a quote for industrial safety gloves from our Dubai office.",
       },
     ],
   }),

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/gallery")({
       {
         name: "description",
         content:
-          "Photographs of our glove manufacturing facility, quality control laboratory, export warehouse and production team in Sialkot, Pakistan.",
+          "Photographs of our glove manufacturing facility, quality control laboratory, warehouse and production team in Pakistan.",
       },
       { property: "og:title", content: "Factory Gallery | Jafka Brothers" },
       {

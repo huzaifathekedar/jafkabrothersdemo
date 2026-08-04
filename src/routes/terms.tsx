@@ -68,8 +68,8 @@ function TermsPage() {
 
           <h2 className="mt-6 text-xl font-bold">Governing law</h2>
           <p className="text-muted-foreground">
-            These terms are governed by the laws of the Islamic Republic of Pakistan. Any disputes will be resolved
-            through good-faith negotiation or the competent courts in Sialkot, Pakistan.
+            These terms are governed by the laws of the United Arab Emirates. Any disputes will be resolved
+            through good-faith negotiation or the competent courts of Dubai, UAE.
           </p>
 
           <h2 className="mt-6 text-xl font-bold">Contact</h2>
