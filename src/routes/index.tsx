@@ -78,15 +78,20 @@ function Home() {
                   Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink"
+              >
                 <Link to="/products">View Product Catalogue</Link>
               </Button>
             </div>
           </div>
           <dl className="grid grid-cols-2 gap-4 self-end">
             {[
-              { label: "Years in business", value: `${s.years_in_business}+` },
-              { label: "Annual capacity", value: s.annual_capacity },
+              { label: "Head office", value: "Dubai, UAE" },
+              { label: "Manufacturing", value: "Pakistan" },
               { label: "Export markets", value: `${countries.length}+ countries` },
               { label: "Product lines", value: `${categories.length} categories` },
             ].map((stat) => (
@@ -166,7 +171,7 @@ function Home() {
 
       <section className="container-page py-16 md:py-20">
         <p className="eyebrow">Categories</p>
-        <h2 className="mt-2 text-2xl font-bold md:text-3xl">Manufacturing across five glove lines</h2>
+        <h2 className="mt-2 text-2xl font-bold md:text-3xl">Four core safety glove lines</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {categories.map((c) => (
             <Link
