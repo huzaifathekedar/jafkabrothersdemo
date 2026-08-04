@@ -39,7 +39,7 @@ export function Header() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="opacity-80">Exporting worldwide from Pakistan</span>
+            <span className="opacity-80">Dubai, UAE office · Manufacturing in Pakistan</span>
             <select
               aria-label="Select language"
               value={lang}
