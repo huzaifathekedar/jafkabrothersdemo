@@ -5,16 +5,16 @@ import { useSiteSettings } from "@/components/site/useSiteSettings";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Jafka Brothers | Glove Manufacturing Since 2001" },
+      { title: "About JAFKA Brothers | Industrial Safety Glove Supplier, Dubai" },
       {
         name: "description",
         content:
-          "Family-run glove manufacturer in Sialkot, Pakistan with 25 years of export experience supplying importers and PPE brands in the UAE, GCC, Europe and North America.",
+          "JAFKA Brothers is a trusted supplier and manufacturer of industrial safety gloves serving the UAE and international markets, with an office in Dubai and manufacturing in Pakistan.",
       },
-      { property: "og:title", content: "About Jafka Brothers" },
+      { property: "og:title", content: "About JAFKA Brothers" },
       {
         property: "og:description",
-        content: "25 years of glove manufacturing and export from Sialkot, Pakistan.",
+        content: "Trusted supplier and manufacturer of industrial safety gloves for UAE buyers.",
       },
     ],
   }),
