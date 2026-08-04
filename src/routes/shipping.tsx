@@ -6,10 +6,10 @@ import { Truck, Package, Globe, Clock, FileText } from "lucide-react";
 export const Route = createFileRoute("/shipping")({
   head: () => ({
     meta: [
-      { title: "Shipping & Returns | Jafka Brothers" },
-      { name: "description", content: "Shipping, delivery, and return policies for Jafka Brothers wholesale glove orders." },
-      { property: "og:title", content: "Shipping & Returns | Jafka Brothers" },
-      { property: "og:description", content: "Shipping, delivery, and return policies for Jafka Brothers wholesale glove orders." },
+      { title: "Shipping & Returns | JAFKA Brothers" },
+      { name: "description", content: "Shipping, delivery, and return policies for JAFKA Brothers wholesale glove orders." },
+      { property: "og:title", content: "Shipping & Returns | JAFKA Brothers" },
+      { property: "og:description", content: "Shipping, delivery, and return policies for JAFKA Brothers wholesale glove orders." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

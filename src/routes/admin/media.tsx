@@ -5,7 +5,7 @@ import { AlertCircle } from "lucide-react";
 export const Route = createFileRoute("/admin/media")({
   head: () => ({
     meta: [
-      { title: "Media Library | Admin | Jafka Brothers" },
+      { title: "Media Library | Admin | JAFKA Brothers" },
       { name: "description", content: "Manage product images, certificates, and catalog PDFs." },
     ],
   }),

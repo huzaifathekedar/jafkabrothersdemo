@@ -7,13 +7,13 @@ export const Route = createFileRoute("/industries")({
   loader: ({ context }) => context.queryClient.ensureQueryData(industriesQuery),
   head: () => ({
     meta: [
-      { title: "Industries We Supply | Oil & Gas, Healthcare, Construction | Jafka Brothers" },
+      { title: "Industries We Supply | Oil & Gas, Healthcare, Construction | JAFKA Brothers" },
       {
         name: "description",
         content:
           "We supply hand protection to oil & gas, construction, healthcare, automotive, food processing and logistics operations across the UAE and worldwide.",
       },
-      { property: "og:title", content: "Industries Served | Jafka Brothers" },
+      { property: "og:title", content: "Industries Served | JAFKA Brothers" },
       {
         property: "og:description",
         content: "Glove supply for oil & gas, healthcare, construction, automotive and logistics.",

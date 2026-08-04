@@ -108,7 +108,7 @@ function AdminLayout() {
       <aside className="hidden w-64 flex-col border-r border-border bg-card lg:flex">
         <div className="flex h-16 items-center border-b border-border px-6">
           <Link to="/" className="font-display text-lg font-bold text-foreground">
-            Jafka Brothers
+            JAFKA Brothers
           </Link>
         </div>
         <div className="flex-1 overflow-auto py-4">{renderNav()}</div>
@@ -119,7 +119,7 @@ function AdminLayout() {
       <div className="flex flex-1 flex-col">
         <header className="flex h-16 items-center justify-between border-b border-border px-4 lg:px-8">
           <Link to="/" className="font-display text-lg font-bold text-foreground lg:hidden">
-            Jafka Brothers
+            JAFKA Brothers
           </Link>
           <div className="hidden items-center gap-4 lg:flex">
             <h1 className="font-display text-lg font-bold text-foreground">Admin</h1>
@@ -134,7 +134,7 @@ function AdminLayout() {
               </SheetTrigger>
               <SheetContent side="left" className="w-64 p-0">
                 <div className="flex h-16 items-center border-b border-border px-6">
-                  <span className="font-display text-lg font-bold">Jafka Brothers</span>
+                  <span className="font-display text-lg font-bold">JAFKA Brothers</span>
                 </div>
                 <div className="py-4">{renderNav()}</div>
                 <div className="border-t border-border p-4">{userMenu}</div>

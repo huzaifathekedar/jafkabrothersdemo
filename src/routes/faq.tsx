@@ -13,13 +13,13 @@ export const Route = createFileRoute("/faq")({
   loader: ({ context }) => context.queryClient.ensureQueryData(faqsQuery),
   head: () => ({
     meta: [
-      { title: "FAQ: MOQ, Lead Times, OEM & Payment Terms | Jafka Brothers" },
+      { title: "FAQ: MOQ, Lead Times, OEM & Payment Terms | JAFKA Brothers" },
       {
         name: "description",
         content:
           "Answers on minimum order quantities, OEM and private label services, lead times, samples, export markets and payment terms for glove orders.",
       },
-      { property: "og:title", content: "Frequently Asked Questions | Jafka Brothers" },
+      { property: "og:title", content: "Frequently Asked Questions | JAFKA Brothers" },
       {
         property: "og:description",
         content: "MOQ, lead times, OEM services, samples and payment terms explained.",
@@ -36,7 +36,7 @@ function FaqPage() {
     <SiteShell>
       <PageHero
         eyebrow="FAQ"
-        title="Buying from Jafka Brothers"
+        title="Buying from JAFKA Brothers"
         description="The questions importers and distributors ask us most often."
       />
       <div className="container-page max-w-3xl py-16">

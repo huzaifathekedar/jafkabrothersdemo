@@ -190,19 +190,27 @@ export const settingsQuery = queryOptions({
 });
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  company_name: "Jafka Brothers",
-  tagline: "Precision-engineered hand protection, manufactured in Pakistan for global export.",
+  company_name: "JAFKA Brothers",
+  legal_name: "Gulfam Furqan Goods Wholesale LLC",
+  tagline:
+    "Trusted supplier and manufacturer of industrial safety gloves for UAE and international markets.",
   export_countries:
-    "United Arab Emirates, Saudi Arabia, Qatar, Oman, Kuwait, United Kingdom, Germany, United States",
+    "United Arab Emirates, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, United Kingdom, Germany, United States",
   catalog_pdf_url: "",
-  sales_email: "sales@jafkabrothers.com",
-  phone: "+92 300 000 0000",
-  whatsapp: "923000000000",
-  address: "Plot 12, Industrial Estate, Sialkot 51310, Punjab, Pakistan",
-  working_hours: "Monday - Saturday, 09:00 - 18:00 (PKT)",
-  map_embed_url: "https://www.google.com/maps?q=Sialkot%2C%20Pakistan&output=embed",
-  years_in_business: "25",
-  annual_capacity: "12,000,000 pairs",
+  sales_manager: "Gulfam Ali",
+  sales_email: "Gulfamali025@gmail.com",
+  general_email: "jafka.brothers.16@gmail.com",
+  support_email: "support@jafkabrothers.com",
+  phone: "+971 55 756 5917",
+  mobile: "+971 58 620 2512",
+  whatsapp: "971557565917",
+  address: "Dubai, United Arab Emirates",
+  office_location: "Dubai, United Arab Emirates",
+  factory_location: "Pakistan",
+  working_hours: "Monday - Saturday, 9:00 AM - 6:00 PM GST (UTC+4)",
+  map_embed_url: "https://www.google.com/maps?q=Dubai%2C%20United%20Arab%20Emirates&output=embed",
+  years_in_business: "10",
+  annual_capacity: "5,000,000 pairs",
 };
 
 export const FALLBACK_IMAGE = "/images/qc.jpg";

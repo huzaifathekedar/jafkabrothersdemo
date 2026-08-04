@@ -5,10 +5,10 @@ import { useSiteSettings } from "@/components/site/useSiteSettings";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms & Conditions | Jafka Brothers" },
-      { name: "description", content: "Terms and conditions for using the Jafka Brothers website and requesting quotations." },
-      { property: "og:title", content: "Terms & Conditions | Jafka Brothers" },
-      { property: "og:description", content: "Terms and conditions for using the Jafka Brothers website and requesting quotations." },
+      { title: "Terms & Conditions | JAFKA Brothers" },
+      { name: "description", content: "Terms and conditions for using the JAFKA Brothers website and requesting quotations." },
+      { property: "og:title", content: "Terms & Conditions | JAFKA Brothers" },
+      { property: "og:description", content: "Terms and conditions for using the JAFKA Brothers website and requesting quotations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -68,8 +68,8 @@ function TermsPage() {
 
           <h2 className="mt-6 text-xl font-bold">Governing law</h2>
           <p className="text-muted-foreground">
-            These terms are governed by the laws of the Islamic Republic of Pakistan. Any disputes will be resolved
-            through good-faith negotiation or the competent courts in Sialkot, Pakistan.
+            These terms are governed by the laws of the United Arab Emirates. Any disputes will be resolved
+            through good-faith negotiation or the competent courts of Dubai, UAE.
           </p>
 
           <h2 className="mt-6 text-xl font-bold">Contact</h2>

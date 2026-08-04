@@ -7,10 +7,10 @@ import { Calendar } from "lucide-react";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "News & Insights | Jafka Brothers" },
-      { name: "description", content: "Industry updates, product insights, and company news from Jafka Brothers." },
-      { property: "og:title", content: "News & Insights | Jafka Brothers" },
-      { property: "og:description", content: "Industry updates, product insights, and company news from Jafka Brothers." },
+      { title: "News & Insights | JAFKA Brothers" },
+      { name: "description", content: "Industry updates, product insights, and company news from JAFKA Brothers." },
+      { property: "og:title", content: "News & Insights | JAFKA Brothers" },
+      { property: "og:description", content: "Industry updates, product insights, and company news from JAFKA Brothers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -29,7 +29,7 @@ function BlogIndexPage() {
     <SiteShell>
       <PageHero
         eyebrow="News & Insights"
-        title="Industry updates from Jafka Brothers"
+        title="Industry updates from JAFKA Brothers"
         description="Product knowledge, export tips, quality standards, and company announcements."
       />
 

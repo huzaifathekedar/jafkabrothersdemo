@@ -5,10 +5,10 @@ import { useSiteSettings } from "@/components/site/useSiteSettings";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy | Jafka Brothers" },
-      { name: "description", content: "Learn how Jafka Brothers collects, uses, and protects your information." },
-      { property: "og:title", content: "Privacy Policy | Jafka Brothers" },
-      { property: "og:description", content: "Learn how Jafka Brothers collects, uses, and protects your information." },
+      { title: "Privacy Policy | JAFKA Brothers" },
+      { name: "description", content: "Learn how JAFKA Brothers collects, uses, and protects your information." },
+      { property: "og:title", content: "Privacy Policy | JAFKA Brothers" },
+      { property: "og:description", content: "Learn how JAFKA Brothers collects, uses, and protects your information." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

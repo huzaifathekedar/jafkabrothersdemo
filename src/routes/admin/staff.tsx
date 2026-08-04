@@ -13,7 +13,7 @@ import { Trash2, UserX, Crown } from "lucide-react";
 export const Route = createFileRoute("/admin/staff")({
   head: () => ({
     meta: [
-      { title: "Staff | Admin | Jafka Brothers" },
+      { title: "Staff | Admin | JAFKA Brothers" },
       { name: "description", content: "Manage staff accounts and roles." },
     ],
   }),

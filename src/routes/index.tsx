@@ -25,20 +25,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports" },
+      { title: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "ISO & CE certified manufacturer of industrial, medical, safety and household gloves. OEM and private label production for importers in the UAE and worldwide.",
+          "JAFKA Brothers supplies and manufactures oil & gas, mechanix, multi-purpose and gym gloves for UAE and international B2B buyers. Request a quote today.",
       },
       {
         property: "og:title",
-        content: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports",
+        content: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers",
       },
       {
         property: "og:description",
         content:
-          "ISO & CE certified glove manufacturing and export. Request a quote for industrial, medical and safety gloves.",
+          "Industrial safety gloves for oil & gas, mechanical, multi-purpose and fitness use. Request a quote.",
       },
     ],
   }),
@@ -67,7 +67,7 @@ function Home() {
         />
         <div className="container-page relative grid gap-10 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="eyebrow">Manufacturer &amp; Exporter · Sialkot, Pakistan</p>
+            <p className="eyebrow">Supplier &amp; Manufacturer · Dubai, UAE</p>
             <h1 className="mt-4 text-4xl font-bold leading-[1.05] md:text-6xl">
               Hand protection built to export standards.
             </h1>
@@ -78,15 +78,20 @@ function Home() {
                   Request a Quote <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink"
+              >
                 <Link to="/products">View Product Catalogue</Link>
               </Button>
             </div>
           </div>
           <dl className="grid grid-cols-2 gap-4 self-end">
             {[
-              { label: "Years in business", value: `${s.years_in_business}+` },
-              { label: "Annual capacity", value: s.annual_capacity },
+              { label: "Head office", value: "Dubai, UAE" },
+              { label: "Manufacturing", value: "Pakistan" },
               { label: "Export markets", value: `${countries.length}+ countries` },
               { label: "Product lines", value: `${categories.length} categories` },
             ].map((stat) => (
@@ -123,7 +128,7 @@ function Home() {
             {
               icon: ShieldCheck,
               title: "Certified compliance",
-              body: "ISO 9001, ISO 13485, CE, FDA and EN 388 documentation supplied with every shipment.",
+              body: "ISO 9001, CE, EN 388 and EN 407 documentation supplied with every shipment.",
             },
             {
               icon: PackageCheck,
@@ -166,7 +171,7 @@ function Home() {
 
       <section className="container-page py-16 md:py-20">
         <p className="eyebrow">Categories</p>
-        <h2 className="mt-2 text-2xl font-bold md:text-3xl">Manufacturing across five glove lines</h2>
+        <h2 className="mt-2 text-2xl font-bold md:text-3xl">Four core safety glove lines</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {categories.map((c) => (
             <Link

@@ -14,13 +14,13 @@ export const Route = createFileRoute("/gallery")({
   loader: ({ context }) => context.queryClient.ensureQueryData(galleryQuery),
   head: () => ({
     meta: [
-      { title: "Factory, Warehouse & Team Gallery | Jafka Brothers" },
+      { title: "Factory, Warehouse & Team Gallery | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "Photographs of our glove manufacturing facility, quality control laboratory, export warehouse and production team in Sialkot, Pakistan.",
+          "Photographs of our glove manufacturing facility, quality control laboratory, warehouse and production team in Pakistan.",
       },
-      { property: "og:title", content: "Factory Gallery | Jafka Brothers" },
+      { property: "og:title", content: "Factory Gallery | JAFKA Brothers" },
       {
         property: "og:description",
         content: "Inside our glove factory, warehouse and quality laboratory.",
@@ -47,7 +47,7 @@ function Gallery() {
             <figure key={item.image_url} className="overflow-hidden surface-panel">
               <img
                 src={item.image_url}
-                alt={item.title ?? "Jafka Brothers facility"}
+                alt={item.title ?? "JAFKA Brothers facility"}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />

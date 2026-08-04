@@ -5,16 +5,16 @@ import { useSiteSettings } from "@/components/site/useSiteSettings";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Jafka Brothers | Glove Manufacturing Since 2001" },
+      { title: "About JAFKA Brothers | Industrial Safety Glove Supplier, Dubai" },
       {
         name: "description",
         content:
-          "Family-run glove manufacturer in Sialkot, Pakistan with 25 years of export experience supplying importers and PPE brands in the UAE, GCC, Europe and North America.",
+          "JAFKA Brothers is a trusted supplier and manufacturer of industrial safety gloves serving the UAE and international markets, with an office in Dubai and manufacturing in Pakistan.",
       },
-      { property: "og:title", content: "About Jafka Brothers" },
+      { property: "og:title", content: "About JAFKA Brothers" },
       {
         property: "og:description",
-        content: "25 years of glove manufacturing and export from Sialkot, Pakistan.",
+        content: "Trusted supplier and manufacturer of industrial safety gloves for UAE buyers.",
       },
     ],
   }),
@@ -28,42 +28,35 @@ function About() {
     <SiteShell>
       <PageHero
         eyebrow="About us"
-        title="Two generations of glove manufacturing in Sialkot"
-        description="From a small stitching unit to a vertically integrated export facility supplying distributors across the Gulf."
+        title="Industrial safety gloves, supplied with confidence"
+        description="JAFKA Brothers is a trusted supplier and manufacturer of industrial safety gloves serving the UAE and international markets."
       />
 
       <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr]">
         <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
-          <h2 className="font-display text-2xl font-bold text-foreground">Our story</h2>
+          <h2 className="font-display text-2xl font-bold text-foreground">Who we are</h2>
           <p>
-            Jafka Brothers was founded in Sialkot, the historic centre of Pakistan's leather and
-            surgical goods industry. What began as a family stitching unit producing leather work
-            gloves for the local market has grown into a vertically integrated manufacturing
-            operation exporting five distinct glove categories.
+            JAFKA Brothers is a trusted supplier and manufacturer of industrial safety gloves
+            serving the UAE and international markets. Our commercial office is based in Dubai,
+            United Arab Emirates, while manufacturing is carried out at our facility in Pakistan.
           </p>
           <p>
-            Today the company operates cutting, stitching, dipping, finishing, inspection and
-            packing departments in-house. That control is what allows us to hold consistent
-            specifications across large repeat orders — the single requirement importers care about
-            most.
+            We work with contractors, distributors, industrial buyers and PPE resellers who need
+            consistent specifications, dependable supply and clear documentation on every repeat
+            order — from oil &amp; gas and heavy industry through to mechanical handling, general
+            multi-purpose use and gym &amp; fitness applications.
           </p>
           <p>
-            Our largest market is the United Arab Emirates, where we supply safety equipment
-            distributors, medical wholesalers and retail brands under both our own name and private
-            label programmes.
+            Every enquiry is handled directly by our sales team on a quotation basis. There is no
+            online checkout: you tell us the specification and quantity, and we respond with pricing,
+            lead time and samples.
           </p>
 
           <h2 className="pt-4 font-display text-2xl font-bold text-foreground">Mission</h2>
-          <p>
-            To manufacture certified, dependable hand protection that lets our buyers compete with
-            confidence — delivered on schedule with complete compliance documentation.
-          </p>
+          <p>To provide reliable, high-quality hand protection products.</p>
 
           <h2 className="pt-4 font-display text-2xl font-bold text-foreground">Vision</h2>
-          <p>
-            To be the preferred glove manufacturing partner for Gulf importers and international PPE
-            brands seeking Pakistani craftsmanship with European compliance standards.
-          </p>
+          <p>To become a leading international supplier of safety gloves.</p>
         </div>
 
         <aside className="space-y-6">
@@ -71,12 +64,12 @@ function About() {
             <h3 className="font-display text-lg font-semibold">At a glance</h3>
             <dl className="mt-4 space-y-3 text-sm">
               {[
-                ["Founded", `${new Date().getFullYear() - Number(s.years_in_business || 25)}`],
-                ["Annual capacity", s.annual_capacity],
-                ["Facility", "Sialkot, Punjab, Pakistan"],
+                ["Brand", s.company_name],
+                ["Registered entity", s.legal_name],
+                ["Office", s.office_location],
+                ["Factory", s.factory_location],
                 ["Primary market", "United Arab Emirates"],
-                ["Workforce", "180+ skilled operators"],
-                ["Certifications", "ISO 9001, ISO 13485, CE, FDA"],
+                ["Business model", "B2B — quotation based"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-4 border-b border-border pb-2">
                   <dt className="text-muted-foreground">{k}</dt>
@@ -87,7 +80,7 @@ function About() {
           </div>
           <img
             src="/images/factory.jpg"
-            alt="Jafka Brothers production floor"
+            alt="JAFKA Brothers production floor"
             loading="lazy"
             width={1600}
             height={1000}

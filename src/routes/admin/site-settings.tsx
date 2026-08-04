@@ -17,7 +17,7 @@ export const Route = createFileRoute("/admin/site-settings")({
   },
   head: () => ({
     meta: [
-      { title: "Site Settings | Admin | Jafka Brothers" },
+      { title: "Site Settings | Admin | JAFKA Brothers" },
       { name: "description", content: "Update business contact details and global content." },
     ],
   }),
