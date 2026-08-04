@@ -13,7 +13,7 @@ export const Route = createFileRoute("/admin/products/")({
   },
   head: () => ({
     meta: [
-      { title: "Products | Admin | Jafka Brothers" },
+      { title: "Products | Admin | JAFKA Brothers" },
       { name: "description", content: "Manage product catalog." },
     ],
   }),

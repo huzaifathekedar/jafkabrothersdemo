@@ -80,7 +80,7 @@ function About() {
           </div>
           <img
             src="/images/factory.jpg"
-            alt="Jafka Brothers production floor"
+            alt="JAFKA Brothers production floor"
             loading="lazy"
             width={1600}
             height={1000}

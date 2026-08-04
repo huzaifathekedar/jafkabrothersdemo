@@ -21,7 +21,7 @@ export const Route = createFileRoute("/admin/inquiries")({
   },
   head: () => ({
     meta: [
-      { title: "Inquiries | Admin | Jafka Brothers" },
+      { title: "Inquiries | Admin | JAFKA Brothers" },
       { name: "description", content: "Manage sales leads and quote requests." },
     ],
   }),

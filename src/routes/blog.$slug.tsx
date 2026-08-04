@@ -7,10 +7,10 @@ import { Calendar, ArrowLeft } from "lucide-react";
 export const Route = createFileRoute("/blog/$slug")({
   head: ({ params }) => ({
     meta: [
-      { title: `${params.slug.replace(/-/g, " ")} | Blog | Jafka Brothers` },
-      { name: "description", content: "Read the latest update from Jafka Brothers." },
-      { property: "og:title", content: `${params.slug.replace(/-/g, " ")} | Blog | Jafka Brothers` },
-      { property: "og:description", content: "Read the latest update from Jafka Brothers." },
+      { title: `${params.slug.replace(/-/g, " ")} | Blog | JAFKA Brothers` },
+      { name: "description", content: "Read the latest update from JAFKA Brothers." },
+      { property: "og:title", content: `${params.slug.replace(/-/g, " ")} | Blog | JAFKA Brothers` },
+      { property: "og:description", content: "Read the latest update from JAFKA Brothers." },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

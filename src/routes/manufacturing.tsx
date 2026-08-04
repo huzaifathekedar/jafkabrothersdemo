@@ -32,13 +32,13 @@ const STEPS = [
 export const Route = createFileRoute("/manufacturing")({
   head: () => ({
     meta: [
-      { title: "Manufacturing Process & Capacity | Jafka Brothers Glove Factory" },
+      { title: "Manufacturing Process & Capacity | JAFKA Brothers Glove Factory" },
       {
         name: "description",
         content:
           "Inside our glove factory: cutting, stitching, dipping, curing, AQL inspection and export packing, with 12 million pairs of annual production capacity.",
       },
-      { property: "og:title", content: "Manufacturing Process & Capacity | Jafka Brothers" },
+      { property: "og:title", content: "Manufacturing Process & Capacity | JAFKA Brothers" },
       {
         property: "og:description",
         content: "Production lines, quality control and 12M pairs annual glove manufacturing capacity.",

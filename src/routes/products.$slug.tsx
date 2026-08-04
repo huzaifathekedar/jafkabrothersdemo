@@ -19,10 +19,10 @@ export const Route = createFileRoute("/products/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Product unavailable | Jafka Brothers" }, { name: "robots", content: "noindex" }],
+        meta: [{ title: "Product unavailable | JAFKA Brothers" }, { name: "robots", content: "noindex" }],
       };
     }
-    const title = `${loaderData.name} | Jafka Brothers Gloves`;
+    const title = `${loaderData.name} | JAFKA Brothers Gloves`;
     return {
       meta: [
         { title },

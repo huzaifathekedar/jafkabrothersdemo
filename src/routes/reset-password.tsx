@@ -10,8 +10,8 @@ import { SiteShell } from "@/components/site/SiteShell";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset Password | Jafka Brothers" },
-      { name: "description", content: "Set a new password for your Jafka Brothers staff account." },
+      { title: "Reset Password | JAFKA Brothers" },
+      { name: "description", content: "Set a new password for your JAFKA Brothers staff account." },
     ],
   }),
   component: ResetPasswordPage,

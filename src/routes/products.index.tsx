@@ -27,7 +27,7 @@ export const Route = createFileRoute("/products/")({
         content:
           "Browse our safety glove catalogue: oil & gas / heavy industrial, mechanix, multi-purpose and gym & fitness gloves. Filter by category, material and certification.",
       },
-      { property: "og:title", content: "Glove Product Catalogue | Jafka Brothers" },
+      { property: "og:title", content: "Glove Product Catalogue | JAFKA Brothers" },
       {
         property: "og:description",
         content: "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves.",

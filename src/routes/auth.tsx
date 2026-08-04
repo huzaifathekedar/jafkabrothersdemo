@@ -14,8 +14,8 @@ import { SiteShell } from "@/components/site/SiteShell";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Staff Sign In | Jafka Brothers" },
-      { name: "description", content: "Secure staff sign in for the Jafka Brothers admin dashboard." },
+      { title: "Staff Sign In | JAFKA Brothers" },
+      { name: "description", content: "Secure staff sign in for the JAFKA Brothers admin dashboard." },
     ],
   }),
   component: AuthPage,

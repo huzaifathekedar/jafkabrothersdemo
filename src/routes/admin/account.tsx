@@ -15,7 +15,7 @@ import { Separator } from "@/components/ui/separator";
 export const Route = createFileRoute("/admin/account")({
   head: () => ({
     meta: [
-      { title: "Account Settings | Admin | Jafka Brothers" },
+      { title: "Account Settings | Admin | JAFKA Brothers" },
       { name: "description", content: "Manage your staff account." },
     ],
   }),

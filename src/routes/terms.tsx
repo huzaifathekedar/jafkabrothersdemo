@@ -5,10 +5,10 @@ import { useSiteSettings } from "@/components/site/useSiteSettings";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms & Conditions | Jafka Brothers" },
-      { name: "description", content: "Terms and conditions for using the Jafka Brothers website and requesting quotations." },
-      { property: "og:title", content: "Terms & Conditions | Jafka Brothers" },
-      { property: "og:description", content: "Terms and conditions for using the Jafka Brothers website and requesting quotations." },
+      { title: "Terms & Conditions | JAFKA Brothers" },
+      { name: "description", content: "Terms and conditions for using the JAFKA Brothers website and requesting quotations." },
+      { property: "og:title", content: "Terms & Conditions | JAFKA Brothers" },
+      { property: "og:description", content: "Terms and conditions for using the JAFKA Brothers website and requesting quotations." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

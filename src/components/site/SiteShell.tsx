@@ -10,7 +10,7 @@ function WhatsAppButton() {
   const s = useSiteSettings();
   return (
     <a
-      href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent("Hello Jafka Brothers, I would like a quotation for gloves.")}`}
+      href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent("Hello JAFKA Brothers, I would like a quotation for gloves.")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
