@@ -46,17 +46,29 @@ function Contact() {
 
         <aside className="space-y-6">
           <div className="surface-panel p-6">
-            <h2 className="font-display text-lg font-semibold">Head office &amp; factory</h2>
+            <h2 className="font-display text-lg font-semibold">Office &amp; factory</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <span>{s.address}</span>
+                <span>
+                  Office: {s.office_location}
+                  <br />
+                  Factory: {s.factory_location}
+                </span>
               </li>
               <li className="flex gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <a href={`tel:${s.phone.replace(/\s/g, "")}`} className="hover:underline">
-                  {s.phone}
-                </a>
+                <span>
+                  <a href={`tel:${s.phone.replace(/\s/g, "")}`} className="hover:underline">
+                    {s.phone}
+                  </a>{" "}
+                  (Phone / WhatsApp)
+                  <br />
+                  <a href={`tel:${s.mobile.replace(/\s/g, "")}`} className="hover:underline">
+                    {s.mobile}
+                  </a>{" "}
+                  (Mobile)
+                </span>
               </li>
               <li className="flex gap-3">
                 <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
@@ -66,14 +78,27 @@ function Contact() {
                   rel="noopener noreferrer"
                   className="hover:underline"
                 >
-                  WhatsApp our sales desk
+                  WhatsApp {s.sales_manager}, Sales Manager
                 </a>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                <a href={`mailto:${s.sales_email}`} className="hover:underline">
-                  {s.sales_email}
-                </a>
+                <span>
+                  <a href={`mailto:${s.sales_email}`} className="hover:underline">
+                    {s.sales_email}
+                  </a>{" "}
+                  (Sales)
+                  <br />
+                  <a href={`mailto:${s.general_email}`} className="hover:underline">
+                    {s.general_email}
+                  </a>{" "}
+                  (General)
+                  <br />
+                  <a href={`mailto:${s.support_email}`} className="hover:underline">
+                    {s.support_email}
+                  </a>{" "}
+                  (Support)
+                </span>
               </li>
               <li className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
