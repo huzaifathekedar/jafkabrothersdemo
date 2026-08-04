@@ -25,20 +25,20 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports" },
+      { title: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "ISO & CE certified manufacturer of industrial, medical, safety and household gloves. OEM and private label production for importers in the UAE and worldwide.",
+          "JAFKA Brothers supplies and manufactures oil & gas, mechanix, multi-purpose and gym gloves for UAE and international B2B buyers. Request a quote today.",
       },
       {
         property: "og:title",
-        content: "Hand Glove Manufacturer in Pakistan | Jafka Brothers Exports",
+        content: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers",
       },
       {
         property: "og:description",
         content:
-          "ISO & CE certified glove manufacturing and export. Request a quote for industrial, medical and safety gloves.",
+          "Industrial safety gloves for oil & gas, mechanical, multi-purpose and fitness use. Request a quote.",
       },
     ],
   }),
