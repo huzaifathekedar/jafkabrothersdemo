@@ -67,7 +67,7 @@ export function Header() {
                 {settings.company_name}
               </span>
               <span className="block truncate text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                Glove Manufacturers &amp; Exporters
+                Industrial Safety Glove Suppliers
               </span>
             </span>
           </Link>
