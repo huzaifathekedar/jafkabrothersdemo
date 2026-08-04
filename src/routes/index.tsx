@@ -67,7 +67,7 @@ function Home() {
         />
         <div className="container-page relative grid gap-10 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="eyebrow">Manufacturer &amp; Exporter · Sialkot, Pakistan</p>
+            <p className="eyebrow">Supplier &amp; Manufacturer · Dubai, UAE</p>
             <h1 className="mt-4 text-4xl font-bold leading-[1.05] md:text-6xl">
               Hand protection built to export standards.
             </h1>
