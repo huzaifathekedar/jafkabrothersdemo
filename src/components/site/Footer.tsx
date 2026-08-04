@@ -14,8 +14,11 @@ export function Footer() {
         <div>
           <div className="font-display text-xl font-bold">{s.company_name}</div>
           <p className="mt-3 text-sm leading-relaxed opacity-80">
-            Manufacturer and exporter of industrial, medical, safety, household and fashion gloves.
-            Serving importers, distributors and PPE brands across the UAE and beyond.
+            Trusted supplier and manufacturer of industrial safety gloves serving the UAE and
+            international markets. Office in Dubai, UAE — manufacturing in Pakistan.
+          </p>
+          <p className="mt-3 text-xs opacity-60">
+            Registered legal entity: {s.legal_name}, Dubai, UAE.
           </p>
         </div>
 
