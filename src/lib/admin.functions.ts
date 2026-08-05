@@ -219,7 +219,7 @@ export const upsertContentRow = createServerFn({ method: "POST" })
     z
       .object({
         table: contentTableSchema,
-        row: z.record(z.any()),
+        row: z.record(z.string(), z.any()),
       })
       .parse(data),
   )
