@@ -25,5 +25,5 @@ export default defineMcp({
     getProductTool,
     listInquiriesTool,
     updateInquiryTool,
-  ],
+  ] as unknown as Parameters<typeof defineMcp>[0]["tools"],
 });
