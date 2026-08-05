@@ -76,7 +76,7 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
-    navigate({ to: "/admin" });
+    goAfterAuth();
   }
 
   async function handleSetup(e: React.FormEvent) {
@@ -87,7 +87,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       toast.success("Owner account created. Welcome to the admin dashboard.");
-      navigate({ to: "/admin" });
+      goAfterAuth();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not create account.");
     } finally {
