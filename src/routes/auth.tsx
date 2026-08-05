@@ -18,11 +18,17 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Secure staff sign in for the JAFKA Brothers admin dashboard." },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>) => ({
+    next: typeof s['next'] === "string" && s['next'].startsWith("/") && !s['next'].startsWith("//")
+      ? s['next']
+      : undefined,
+  }),
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const checkOwner = useServerFn(ownerExists);
   const createOwner = useServerFn(signUpOwner);
@@ -38,11 +44,24 @@ function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const goAfterAuth = () => {
+    if (next) {
+      window.location.href = next;
+      return;
+    }
+    navigate({ to: "/admin" });
+  };
+
   useEffect(() => {
     if (!authLoading && isAuthenticated) {
+      if (next) {
+        window.location.href = next;
+        return;
+      }
       navigate({ to: "/admin" });
     }
-  }, [authLoading, isAuthenticated, navigate]);
+  }, [authLoading, isAuthenticated, navigate, next]);
+
 
   useEffect(() => {
     if (hasOwner === false) setMode("setup");
@@ -57,7 +76,7 @@ function AuthPage() {
       toast.error(error.message);
       return;
     }
-    navigate({ to: "/admin" });
+    goAfterAuth();
   }
 
   async function handleSetup(e: React.FormEvent) {
@@ -68,7 +87,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       toast.success("Owner account created. Welcome to the admin dashboard.");
-      navigate({ to: "/admin" });
+      goAfterAuth();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not create account.");
     } finally {
