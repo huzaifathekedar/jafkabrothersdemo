@@ -21,18 +21,22 @@ export const Route = createFileRoute("/products/")({
   },
   head: () => ({
     meta: [
-      { title: "Safety Glove Catalogue | Oil & Gas, Mechanix, Multi-Purpose | JAFKA Brothers" },
+      { title: "Oil & Gas Gloves, Mechanix Gloves UAE | Safety Glove Catalogue | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "Browse our safety glove catalogue: oil & gas / heavy industrial, mechanix, multi-purpose and gym & fitness gloves. Filter by category, material and certification.",
+          "Browse industrial safety gloves from Pakistan: oil & gas / heavy industrial, mechanix gloves UAE, multi-purpose and gym & fitness gloves. Filter by category, material and certification, or download the PDF catalogue.",
       },
-      { property: "og:title", content: "Glove Product Catalogue | JAFKA Brothers" },
+      { property: "og:title", content: "Oil & Gas and Mechanix Glove Catalogue | JAFKA Brothers" },
       {
         property: "og:description",
-        content: "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves.",
+        content:
+          "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves with OEM safety gloves production.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jafkabrothersdemo.lovable.app/products" }],
   }),
   component: Products,
 });
