@@ -275,12 +275,14 @@ export type Database = {
           colors: string[]
           created_at: string
           description: string | null
+          export_countries: string[]
           id: string
           images: string[]
           is_featured: boolean
           is_new: boolean
           is_published: boolean
           lead_time: string | null
+          manufacturing_capacity: string | null
           material: string | null
           moq: string | null
           name: string
@@ -302,12 +304,14 @@ export type Database = {
           colors?: string[]
           created_at?: string
           description?: string | null
+          export_countries?: string[]
           id?: string
           images?: string[]
           is_featured?: boolean
           is_new?: boolean
           is_published?: boolean
           lead_time?: string | null
+          manufacturing_capacity?: string | null
           material?: string | null
           moq?: string | null
           name: string
@@ -329,12 +333,14 @@ export type Database = {
           colors?: string[]
           created_at?: string
           description?: string | null
+          export_countries?: string[]
           id?: string
           images?: string[]
           is_featured?: boolean
           is_new?: boolean
           is_published?: boolean
           lead_time?: string | null
+          manufacturing_capacity?: string | null
           material?: string | null
           moq?: string | null
           name?: string
