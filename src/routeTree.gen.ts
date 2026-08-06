@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CatalogueDotpdfRouteImport } from './routes/catalogue[.]pdf'
 import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DistributorRouteImport } from './routes/distributor'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
@@ -23,6 +24,7 @@ import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ManufacturingRouteImport } from './routes/manufacturing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as ShippingRouteImport } from './routes/shipping'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TradeInformationRouteImport } from './routes/trade-information'
@@ -76,6 +78,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DistributorRoute = DistributorRouteImport.update({
   id: '/distributor',
   path: '/distributor',
@@ -109,6 +116,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShippingRoute = ShippingRouteImport.update({
@@ -205,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -212,6 +225,7 @@ export interface FileRoutesByFullPath {
   '/manufacturing': typeof ManufacturingRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/trade-information': typeof TradeInformationRoute
@@ -237,6 +251,7 @@ export interface FileRoutesByTo {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -244,6 +259,7 @@ export interface FileRoutesByTo {
   '/manufacturing': typeof ManufacturingRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/trade-information': typeof TradeInformationRoute
@@ -271,6 +287,7 @@ export interface FileRoutesById {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/cookies': typeof CookiesRoute
   '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
@@ -278,6 +295,7 @@ export interface FileRoutesById {
   '/manufacturing': typeof ManufacturingRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
   '/shipping': typeof ShippingRoute
   '/terms': typeof TermsRoute
   '/trade-information': typeof TradeInformationRoute
@@ -306,6 +324,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/cookies'
     | '/distributor'
     | '/faq'
     | '/gallery'
@@ -313,6 +332,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/privacy'
     | '/reset-password'
+    | '/returns'
     | '/shipping'
     | '/terms'
     | '/trade-information'
@@ -338,6 +358,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/cookies'
     | '/distributor'
     | '/faq'
     | '/gallery'
@@ -345,6 +366,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/privacy'
     | '/reset-password'
+    | '/returns'
     | '/shipping'
     | '/terms'
     | '/trade-information'
@@ -371,6 +393,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/cookies'
     | '/distributor'
     | '/faq'
     | '/gallery'
@@ -378,6 +401,7 @@ export interface FileRouteTypes {
     | '/manufacturing'
     | '/privacy'
     | '/reset-password'
+    | '/returns'
     | '/shipping'
     | '/terms'
     | '/trade-information'
@@ -405,6 +429,7 @@ export interface RootRouteChildren {
   CatalogueDotpdfRoute: typeof CatalogueDotpdfRoute
   CertificationsRoute: typeof CertificationsRoute
   ContactRoute: typeof ContactRoute
+  CookiesRoute: typeof CookiesRoute
   DistributorRoute: typeof DistributorRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
@@ -412,6 +437,7 @@ export interface RootRouteChildren {
   ManufacturingRoute: typeof ManufacturingRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ReturnsRoute: typeof ReturnsRoute
   ShippingRoute: typeof ShippingRoute
   TermsRoute: typeof TermsRoute
   TradeInformationRoute: typeof TradeInformationRoute
@@ -472,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/distributor': {
       id: '/distributor'
       path: '/distributor'
@@ -519,6 +552,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shipping': {
@@ -679,6 +719,7 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogueDotpdfRoute: CatalogueDotpdfRoute,
   CertificationsRoute: CertificationsRoute,
   ContactRoute: ContactRoute,
+  CookiesRoute: CookiesRoute,
   DistributorRoute: DistributorRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
@@ -686,6 +727,7 @@ const rootRouteChildren: RootRouteChildren = {
   ManufacturingRoute: ManufacturingRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ReturnsRoute: ReturnsRoute,
   ShippingRoute: ShippingRoute,
   TermsRoute: TermsRoute,
   TradeInformationRoute: TradeInformationRoute,
