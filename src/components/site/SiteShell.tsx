@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
+import { LiveChat } from "@/components/site/LiveChat";
 
 function WhatsAppButton() {
   const s = useSiteSettings();
@@ -71,6 +72,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
       <Footer />
       <WhatsAppButton />
+      <LiveChat />
       <CookieConsent />
     </div>
   );
