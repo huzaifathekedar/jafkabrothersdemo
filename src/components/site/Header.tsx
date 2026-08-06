@@ -58,8 +58,8 @@ export function Header() {
 
       <div className="border-b border-border bg-card/95 backdrop-blur">
         <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
-          <Link to="/" className="flex min-w-0 items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-primary font-display text-lg font-bold text-primary-foreground">
+          <Link to="/" className="group flex min-w-0 items-center gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-primary font-display text-lg font-bold text-primary-foreground transition-transform duration-200 ease-out group-hover:scale-105">
               JB
             </span>
             <span className="min-w-0">
@@ -103,7 +103,7 @@ export function Header() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setOpen(false)}
-                      className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                      className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 ease-out hover:bg-muted hover:text-primary"
                       activeProps={{ className: "bg-muted text-primary" }}
                       activeOptions={{ exact: item.to === "/" }}
                     >
@@ -115,7 +115,7 @@ export function Header() {
                       <Link
                         to="/admin"
                         onClick={() => setOpen(false)}
-                        className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
+                        className="rounded-sm px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 ease-out hover:bg-muted hover:text-primary"
                       >
                         Admin
                       </Link>
@@ -124,7 +124,7 @@ export function Header() {
                           setOpen(false);
                           signOut();
                         }}
-                        className="rounded-sm px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
+                        className="rounded-sm px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors duration-200 ease-out hover:bg-muted hover:text-primary"
                       >
                         Sign out
                       </button>
@@ -142,7 +142,7 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+                className="nav-underline border-b-2 border-transparent px-3 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 ease-out hover:text-primary"
                 activeProps={{ className: "border-accent text-primary" }}
                 activeOptions={{ exact: item.to === "/" }}
               >

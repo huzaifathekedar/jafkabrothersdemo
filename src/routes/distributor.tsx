@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Handshake, Globe2, PackageCheck, BadgeCheck } from "lucide-react";
+import { Handshake, Globe2, PackageCheck, BadgeCheck , Loader2 } from "lucide-react";
 import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
