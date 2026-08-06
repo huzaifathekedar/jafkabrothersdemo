@@ -56,6 +56,8 @@ function ProductDetail() {
     ["Packaging", product.packaging],
     ["MOQ", product.moq],
     ["Lead time", product.lead_time],
+    ["Manufacturing capacity", product.manufacturing_capacity],
+    ["Export countries", product.export_countries?.join(", ") || null],
     ["OEM / private label", product.oem_available ? "Available" : "Not available"],
   ];
 

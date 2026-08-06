@@ -45,6 +45,8 @@ const emptyProduct = {
   packaging: "",
   moq: "",
   lead_time: "",
+  manufacturing_capacity: "",
+  export_countries: [] as string[],
   oem_available: true,
   is_featured: false,
   is_new: false,
