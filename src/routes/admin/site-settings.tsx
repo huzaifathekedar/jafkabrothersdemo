@@ -33,8 +33,6 @@ const fields: { key: keyof typeof DEFAULT_SETTINGS; label: string; multiline?: b
   { key: "address", label: "Address", multiline: true },
   { key: "working_hours", label: "Working hours" },
   { key: "map_embed_url", label: "Google Maps embed URL", multiline: true },
-  { key: "years_in_business", label: "Years in business" },
-  { key: "annual_capacity", label: "Annual capacity" },
   { key: "export_countries", label: "Export countries", multiline: true },
   { key: "catalog_pdf_url", label: "Catalog PDF URL" },
 ];

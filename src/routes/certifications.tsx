@@ -8,16 +8,16 @@ export const Route = createFileRoute("/certifications")({
   loader: ({ context }) => context.queryClient.ensureQueryData(certificationsQuery),
   head: () => ({
     meta: [
-      { title: "Certifications: ISO, CE, FDA, EN 388, ASTM | JAFKA Brothers" },
+      { title: "Certifications: ISO 9001, CE, EN 388, EN 420, ASTM | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "Download our ISO 9001, CE, EN 388, EN 407 and ASTM compliance documents and SGS test reports for our safety glove range.",
+          "Our industrial safety gloves are backed by ISO 9001:2015, CE marking, EN 388, EN 420 and ASTM standards, with SGS test reports available where testing has been carried out.",
       },
       { property: "og:title", content: "Certifications & Test Reports | JAFKA Brothers" },
       {
         property: "og:description",
-        content: "ISO, CE, FDA, EN and ASTM compliance documentation for our glove range.",
+        content: "ISO 9001, CE, EN 388, EN 420 and ASTM compliance documentation for our glove range.",
       },
     ],
   }),
