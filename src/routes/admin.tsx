@@ -31,7 +31,7 @@ export const Route = createFileRoute("/admin")({
   beforeLoad: async ({ location }) => {
     const { data } = await supabase.auth.getSession();
     if (!data.session) {
-      throw redirect({ to: "/auth", search: { redirect: location.href } });
+      throw redirect({ to: "/auth", search: { next: location.pathname } });
     }
   },
   component: AdminLayout,

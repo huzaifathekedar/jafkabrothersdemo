@@ -33,7 +33,7 @@ function ProductsListPage() {
           <p className="text-sm text-muted-foreground">Manage gloves catalog and specifications.</p>
         </div>
         <Button asChild>
-          <Link to="/admin/products/new">
+          <Link to="/admin/products/$id" params={{ id: "new" }}>
             <Plus className="mr-2 h-4 w-4" />
             Add product
           </Link>

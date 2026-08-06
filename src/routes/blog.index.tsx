@@ -56,14 +56,14 @@ function BlogIndexPage() {
                     {new Date(post.published_at).toLocaleDateString()}
                   </div>
                   <h2 className="mt-2 text-lg font-bold leading-snug">
-                    <Link to={`/blog/${post.slug}`} className="hover:text-primary">
+                    <Link to="/blog/$slug" params={{ slug: post.slug }} className="hover:text-primary">
                       {post.title}
                     </Link>
                   </h2>
                   {post.excerpt ? (
                     <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">{post.excerpt}</p>
                   ) : null}
-                  <Link to={`/blog/${post.slug}`} className="mt-4 text-sm font-semibold text-primary hover:underline">
+                  <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-4 text-sm font-semibold text-primary hover:underline">
                     Read more
                   </Link>
                 </div>
