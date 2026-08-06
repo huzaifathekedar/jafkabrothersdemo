@@ -203,7 +203,13 @@ function DistributorPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
-                    {submitting ? "Submitting…" : "Submit application"}
+                    {submitting ? (
+                      <>
+                        <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden /> Submitting…
+                      </>
+                    ) : (
+                      "Submit application"
+                    )}
                   </Button>
                 </div>
               </form>

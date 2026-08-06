@@ -142,7 +142,13 @@ export function LiveChat() {
               />
               <Button type="submit" size="sm" disabled={submitting} className="w-full">
                 <Send className="mr-2 h-4 w-4" aria-hidden />
-                {submitting ? "Sending…" : "Send message"}
+                {submitting ? (
+                  <>
+                    <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden /> Sending…
+                  </>
+                ) : (
+                  "Send message"
+                )}
               </Button>
             </form>
           )}
