@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 export const LANGUAGES = [
   { code: "en", label: "English" },
   { code: "ar", label: "العربية" },
-  { code: "ur", label: "اردو" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
