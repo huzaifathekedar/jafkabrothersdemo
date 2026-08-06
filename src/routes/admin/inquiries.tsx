@@ -30,6 +30,21 @@ export const Route = createFileRoute("/admin/inquiries")({
 
 const statusOptions = ["new", "contacted", "qualified", "proposal_sent", "closed_won", "closed_lost"];
 
+const TYPE_TABS = [
+  { key: "all", label: "All" },
+  { key: "quote", label: "Quote Requests" },
+  { key: "contact", label: "Contact" },
+  { key: "distributor", label: "Distributor Applications" },
+  { key: "chat", label: "Live Chat" },
+] as const;
+
+const TYPE_LABELS: Record<string, string> = {
+  contact: "Contact",
+  quote: "Quote request",
+  distributor: "Distributor application",
+  chat: "Live chat",
+};
+
 function InquiriesPage() {
   const { data: inquiries } = useSuspenseQuery(inquiriesQuery);
   const { data: products } = useSuspenseQuery(productsQuery);
@@ -37,10 +52,13 @@ function InquiriesPage() {
   const remove = useServerFn(deleteInquiry);
   const navigate = useNavigate();
 
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = inquiries.find((i) => i.id === selectedId);
+  const visible = inquiries.filter((i) => typeFilter === "all" || i.type === typeFilter);
 
   const productMap = new Map(products.map((p) => [p.id, p.name]));
+
 
   async function handleStatusChange(status: string) {
     if (!selected) return;
