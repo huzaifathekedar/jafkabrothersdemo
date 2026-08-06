@@ -30,6 +30,21 @@ export const Route = createFileRoute("/admin/inquiries")({
 
 const statusOptions = ["new", "contacted", "qualified", "proposal_sent", "closed_won", "closed_lost"];
 
+const TYPE_TABS = [
+  { key: "all", label: "All" },
+  { key: "quote", label: "Quote Requests" },
+  { key: "contact", label: "Contact" },
+  { key: "distributor", label: "Distributor Applications" },
+  { key: "chat", label: "Live Chat" },
+] as const;
+
+const TYPE_LABELS: Record<string, string> = {
+  contact: "Contact",
+  quote: "Quote request",
+  distributor: "Distributor application",
+  chat: "Live chat",
+};
+
 function InquiriesPage() {
   const { data: inquiries } = useSuspenseQuery(inquiriesQuery);
   const { data: products } = useSuspenseQuery(productsQuery);
@@ -37,10 +52,13 @@ function InquiriesPage() {
   const remove = useServerFn(deleteInquiry);
   const navigate = useNavigate();
 
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = inquiries.find((i) => i.id === selectedId);
+  const visible = inquiries.filter((i) => typeFilter === "all" || i.type === typeFilter);
 
   const productMap = new Map(products.map((p) => [p.id, p.name]));
+
 
   async function handleStatusChange(status: string) {
     if (!selected) return;
@@ -83,14 +101,38 @@ function InquiriesPage() {
         <p className="text-sm text-muted-foreground">Review and manage sales leads.</p>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        {TYPE_TABS.map((tab) => {
+          const count =
+            tab.key === "all"
+              ? inquiries.length
+              : inquiries.filter((i) => i.type === tab.key).length;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setTypeFilter(tab.key)}
+              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                typeFilter === tab.key
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border hover:bg-muted"
+              }`}
+            >
+              {tab.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-1">
           <CardHeader>
-            <CardTitle className="text-base">All inquiries</CardTitle>
+            <CardTitle className="text-base">
+              {TYPE_TABS.find((t) => t.key === typeFilter)?.label ?? "All"} · {visible.length}
+            </CardTitle>
           </CardHeader>
           <CardContent className="max-h-[70vh] overflow-auto">
             <div className="space-y-2">
-              {inquiries.map((inquiry) => (
+              {visible.map((inquiry) => (
                 <button
                   key={inquiry.id}
                   onClick={() => setSelectedId(inquiry.id)}
@@ -98,22 +140,26 @@ function InquiriesPage() {
                     selectedId === inquiry.id ? "border-primary bg-primary/5" : "border-border hover:bg-muted"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="font-medium">{inquiry.name}</span>
                     <Badge variant={inquiry.status === "new" ? "default" : "secondary"}>{inquiry.status}</Badge>
                   </div>
+                  <p className="mt-1 text-xs font-medium text-primary">
+                    {TYPE_LABELS[inquiry.type] ?? inquiry.type}
+                  </p>
                   <p className="text-xs text-muted-foreground">{inquiry.email}</p>
                   <p className="text-xs text-muted-foreground">
                     {new Date(inquiry.created_at).toLocaleDateString()}
                   </p>
                 </button>
               ))}
-              {inquiries.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No inquiries yet.</p>
+              {visible.length === 0 ? (
+                <p className="text-sm text-muted-foreground">No inquiries in this view.</p>
               ) : null}
             </div>
           </CardContent>
         </Card>
+
 
         <Card className="lg:col-span-2">
           <CardHeader>

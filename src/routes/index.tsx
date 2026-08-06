@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, ShieldCheck, Factory, Globe2, PackageCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck, Factory, Globe2, PackageCheck, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackEvent } from "@/lib/analytics";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
@@ -25,22 +26,25 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers" },
+      { title: "Industrial Safety Gloves Pakistan | Safety Gloves Supplier UAE | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "JAFKA Brothers supplies and manufactures oil & gas, mechanix, multi-purpose and gym gloves for UAE and international B2B buyers. Request a quote today.",
+          "Industrial safety gloves manufactured in Pakistan and supplied across the UAE — oil & gas gloves, mechanix gloves, multi-purpose and gym & fitness lines, with OEM safety gloves production. Request a quote.",
       },
       {
         property: "og:title",
-        content: "Industrial Safety Gloves Supplier in Dubai, UAE | JAFKA Brothers",
+        content: "Industrial Safety Gloves Pakistan | Safety Gloves Supplier UAE | JAFKA Brothers",
       },
       {
         property: "og:description",
         content:
-          "Industrial safety gloves for oil & gas, mechanical, multi-purpose and fitness use. Request a quote.",
+          "Oil & gas gloves, mechanix gloves UAE, multi-purpose and fitness gloves. OEM and private label safety gloves for B2B buyers.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jafkabrothersdemo.lovable.app/" }],
   }),
   component: Home,
 });
@@ -86,7 +90,19 @@ function Home() {
               >
                 <Link to="/products">View Product Catalogue</Link>
               </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-ink-foreground/40 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink"
+                onClick={() => trackEvent("catalogue_download", { source: "home_hero" })}
+              >
+                <a href="/catalogue.pdf" target="_blank" rel="noopener">
+                  <Download className="mr-2 h-4 w-4" aria-hidden /> Download Catalogue (PDF)
+                </a>
+              </Button>
             </div>
+
           </div>
           <dl className="grid grid-cols-2 gap-4 self-end">
             {[

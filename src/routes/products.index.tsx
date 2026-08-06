@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Download } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Input } from "@/components/ui/input";
@@ -21,18 +22,22 @@ export const Route = createFileRoute("/products/")({
   },
   head: () => ({
     meta: [
-      { title: "Safety Glove Catalogue | Oil & Gas, Mechanix, Multi-Purpose | JAFKA Brothers" },
+      { title: "Oil & Gas Gloves, Mechanix Gloves UAE | Safety Glove Catalogue | JAFKA Brothers" },
       {
         name: "description",
         content:
-          "Browse our safety glove catalogue: oil & gas / heavy industrial, mechanix, multi-purpose and gym & fitness gloves. Filter by category, material and certification.",
+          "Browse industrial safety gloves from Pakistan: oil & gas / heavy industrial, mechanix gloves UAE, multi-purpose and gym & fitness gloves. Filter by category, material and certification, or download the PDF catalogue.",
       },
-      { property: "og:title", content: "Glove Product Catalogue | JAFKA Brothers" },
+      { property: "og:title", content: "Oil & Gas and Mechanix Glove Catalogue | JAFKA Brothers" },
       {
         property: "og:description",
-        content: "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves.",
+        content:
+          "Filterable catalogue of oil & gas, mechanix, multi-purpose and gym & fitness gloves with OEM safety gloves production.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jafkabrothersdemo.lovable.app/products" }],
   }),
   component: Products,
 });
@@ -85,9 +90,27 @@ function Products() {
         image="/images/qc.jpg"
       />
 
+      <div className="container-page pt-8">
+        <div className="surface-panel flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-base font-bold">Download the product catalogue</h2>
+            <p className="text-sm text-muted-foreground">
+              A PDF of our current glove range with specifications, MOQ and lead times.
+            </p>
+          </div>
+          <Button asChild onClick={() => trackEvent("catalogue_download", { source: "products_page" })}>
+            <a href="/catalogue.pdf" target="_blank" rel="noopener">
+              <Download className="mr-2 h-4 w-4" aria-hidden /> Download Catalogue (PDF)
+            </a>
+          </Button>
+        </div>
+      </div>
+
       <div className="container-page py-10">
         <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
           <aside className="space-y-6">
+
+
             <div>
               <label htmlFor="product-search" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Search

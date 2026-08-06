@@ -3,7 +3,6 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 export const LANGUAGES = [
   { code: "en", label: "English" },
   { code: "ar", label: "العربية" },
-  { code: "ur", label: "اردو" },
 ] as const;
 
 export type LanguageCode = (typeof LANGUAGES)[number]["code"];
@@ -40,21 +39,6 @@ const strings: Record<LanguageCode, Dict> = {
     "cta.quote": "اطلب عرض سعر",
     "cta.catalog": "تحميل الكتالوج",
     "cta.products": "عرض المنتجات",
-  },
-  ur: {
-    "nav.home": "ہوم",
-    "nav.about": "تعارف",
-    "nav.products": "مصنوعات",
-    "nav.manufacturing": "پیداوار",
-    "nav.certifications": "سرٹیفکیٹس",
-    "nav.industries": "صنعتیں",
-    "nav.gallery": "گیلری",
-    "nav.blog": "خبریں",
-    "nav.faq": "سوالات",
-    "nav.contact": "رابطہ",
-    "cta.quote": "قیمت طلب کریں",
-    "cta.catalog": "کیٹلاگ ڈاؤن لوڈ",
-    "cta.products": "مصنوعات دیکھیں",
   },
 };
 
