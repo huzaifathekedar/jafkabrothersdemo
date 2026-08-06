@@ -6,7 +6,7 @@ function handleError(error: { message: string } | null) {
   if (error) throw new Error(error.message);
 }
 
-async function callerIsOwner(
+async function callerIsAdmin(
   supabase: { from: (table: "user_roles") => any },
   userId: string,
 ): Promise<boolean> {
@@ -14,7 +14,7 @@ async function callerIsOwner(
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
-    .eq("role", "owner")
+    .eq("role", "admin")
     .maybeSingle();
   return Boolean(data);
 }
@@ -259,8 +259,8 @@ export const deleteContentRow = createServerFn({ method: "POST" })
 export const listStaff = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const isOwner = await callerIsOwner(context.supabase, context.userId);
-    if (!isOwner) throw new Error("Only owners can view staff.");
+    const isOwner = await callerIsAdmin(context.supabase, context.userId);
+    if (!isOwner) throw new Error("Only admins can view staff.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [{ data: profiles, error: profilesError }, { data: roles, error: rolesError }] = await Promise.all([
@@ -287,15 +287,15 @@ export const listStaff = createServerFn({ method: "GET" })
 
 const roleSchema = z.object({
   user_id: z.string().uuid(),
-  role: z.enum(["owner", "staff", "dealer"]),
+  role: z.enum(["admin", "sales", "product_manager", "content_editor"]),
 });
 
 export const assignRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => roleSchema.parse(data))
   .handler(async ({ data, context }) => {
-    const isOwner = await callerIsOwner(context.supabase, context.userId);
-    if (!isOwner) throw new Error("Only owners can manage roles.");
+    const isOwner = await callerIsAdmin(context.supabase, context.userId);
+    if (!isOwner) throw new Error("Only admins can manage roles.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("user_roles").insert({
@@ -310,8 +310,8 @@ export const removeRole = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
-    const isOwner = await callerIsOwner(context.supabase, context.userId);
-    if (!isOwner) throw new Error("Only owners can manage roles.");
+    const isOwner = await callerIsAdmin(context.supabase, context.userId);
+    if (!isOwner) throw new Error("Only admins can manage roles.");
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.from("user_roles").delete().eq("id", data.id);
@@ -388,8 +388,8 @@ export const deleteUserAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => deleteUserSchema.parse(data))
   .handler(async ({ data, context }) => {
-    const isOwner = await callerIsOwner(context.supabase, context.userId);
-    if (!isOwner) throw new Error("Only owners can delete accounts.");
+    const isOwner = await callerIsAdmin(context.supabase, context.userId);
+    if (!isOwner) throw new Error("Only admins can delete accounts.");
 
     if (data.user_id === context.userId) throw new Error("You cannot delete your own account from here.");
 
@@ -399,7 +399,7 @@ export const deleteUserAccount = createServerFn({ method: "POST" })
     const { data: owners, error: ownersError } = await supabaseAdmin
       .from("user_roles")
       .select("user_id")
-      .eq("role", "owner");
+      .eq("role", "admin");
     handleError(ownersError);
     const ownerRows = owners ?? [];
     if (ownerRows.length < 1) throw new Error("No owners found.");
@@ -421,8 +421,8 @@ export const transferOwnership = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => transferOwnershipSchema.parse(data))
   .handler(async ({ data, context }) => {
-    const isOwner = await callerIsOwner(context.supabase, context.userId);
-    if (!isOwner) throw new Error("Only owners can transfer ownership.");
+    const isOwner = await callerIsAdmin(context.supabase, context.userId);
+    if (!isOwner) throw new Error("Only admins can transfer ownership.");
 
     if (data.new_owner_user_id === context.userId) throw new Error("You are already the owner.");
 
@@ -432,14 +432,14 @@ export const transferOwnership = createServerFn({ method: "POST" })
       .from("user_roles")
       .select("id")
       .eq("user_id", context.userId)
-      .eq("role", "owner");
+      .eq("role", "admin");
     handleError(findError);
     if (!currentOwnerRoles || currentOwnerRoles.length === 0) throw new Error("Current owner role not found.");
     const ownerRoleId = currentOwnerRoles[0]!.id;
 
     const { error: insertError } = await supabaseAdmin.from("user_roles").insert({
       user_id: data.new_owner_user_id,
-      role: "owner",
+      role: "admin",
     });
     handleError(insertError);
 

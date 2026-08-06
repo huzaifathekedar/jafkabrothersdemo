@@ -7,7 +7,7 @@ export const ownerExists = createServerFn({ method: "GET" }).handler(async () =>
   const { count, error } = await supabaseAdmin
     .from("user_roles")
     .select("*", { count: "exact", head: true })
-    .eq("role", "owner");
+    .eq("role", "admin");
   if (error) throw new Error(error.message);
   return (count ?? 0) > 0;
 });
@@ -28,7 +28,7 @@ export const signUpOwner = createServerFn({ method: "POST" })
     const { count, error: countError } = await supabaseAdmin
       .from("user_roles")
       .select("*", { count: "exact", head: true })
-      .eq("role", "owner");
+      .eq("role", "admin");
     if (countError) throw new Error(countError.message);
     if ((count ?? 0) > 0) throw new Error("An owner account already exists. Please sign in.");
 
@@ -42,12 +42,14 @@ export const signUpOwner = createServerFn({ method: "POST" })
 
     const { error: roleError } = await supabaseAdmin.from("user_roles").insert({
       user_id: authData.user.id,
-      role: "owner",
+      role: "admin",
     });
     if (roleError) throw new Error(roleError.message);
 
     return { ok: true };
   });
+
+const ROLE_PRIORITY = ["admin", "product_manager", "content_editor", "sales"] as const;
 
 export const getMyRole = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -55,8 +57,9 @@ export const getMyRole = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("user_roles")
       .select("role")
-      .eq("user_id", context.userId)
-      .single();
-    if (error) return { role: null as string | null };
-    return { role: data.role as string };
+      .eq("user_id", context.userId);
+    if (error || !data || data.length === 0) return { role: null as string | null };
+    const roles = data.map((r) => r.role as string);
+    const best = ROLE_PRIORITY.find((r) => roles.includes(r)) ?? roles[0]!;
+    return { role: best as string };
   });

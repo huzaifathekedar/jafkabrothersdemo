@@ -20,7 +20,21 @@ export const Route = createFileRoute("/admin/staff")({
   component: StaffPage,
 });
 
-const roleOptions = ["owner", "staff", "dealer"] as const;
+const roleOptions = ["admin", "sales", "product_manager", "content_editor"] as const;
+
+const ROLE_LABELS: Record<string, string> = {
+  admin: "Admin",
+  sales: "Sales",
+  product_manager: "Product Manager",
+  content_editor: "Content Editor",
+};
+
+const ROLE_HINTS: Record<string, string> = {
+  admin: "Full access, including staff management",
+  sales: "Inquiries only",
+  product_manager: "Products & categories",
+  content_editor: "Pages, blog, gallery & settings",
+};
 
 function StaffPage() {
   const fetchStaff = useServerFn(listStaff);
@@ -36,7 +50,7 @@ function StaffPage() {
   });
 
   const [selectedUser, setSelectedUser] = useState<string>("");
-  const [selectedRole, setSelectedRole] = useState<string>("staff");
+  const [selectedRole, setSelectedRole] = useState<string>("sales");
   const [transferTarget, setTransferTarget] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
   const [transferring, setTransferring] = useState(false);
@@ -82,7 +96,7 @@ function StaffPage() {
   async function handleTransfer(e: React.FormEvent) {
     e.preventDefault();
     if (!transferTarget) return;
-    if (!confirm("Transfer ownership to the selected user? You will be demoted to a regular staff member.")) return;
+    if (!confirm("Transfer admin ownership to the selected user? You will lose admin access.")) return;
     setTransferring(true);
     try {
       await transfer({ data: { new_owner_user_id: transferTarget } });
@@ -95,9 +109,9 @@ function StaffPage() {
     }
   }
 
-  const ownerCount = (staff ?? []).filter((u) => u.roles.some((r) => r.role === "owner")).length;
+  const adminCount = (staff ?? []).filter((u) => u.roles.some((r) => r.role === "admin")).length;
   const eligibleForTransfer = (staff ?? []).filter(
-    (u) => u.roles.some((r) => r.role === "staff" || r.role === "dealer") && !u.roles.some((r) => r.role === "owner"),
+    (u) => u.roles.length > 0 && !u.roles.some((r) => r.role === "admin"),
   );
 
   if (isLoading) {
@@ -113,7 +127,7 @@ function StaffPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold">Staff</h1>
-        <p className="text-sm text-muted-foreground">Manage accounts and access levels. Only owners can view this page.</p>
+        <p className="text-sm text-muted-foreground">Manage accounts and access levels. Only admins can view this page.</p>
       </div>
 
       <Card>
@@ -130,7 +144,7 @@ function StaffPage() {
                 </SelectTrigger>
                 <SelectContent>
                   {(staff ?? [])
-                    .filter((u) => !u.roles.some((r) => r.role === "owner"))
+                    .filter((u) => !u.roles.some((r) => r.role === "admin"))
                     .map((u) => (
                       <SelectItem key={u.user_id} value={u.user_id}>
                         {u.full_name ?? u.email ?? u.user_id}
@@ -148,7 +162,7 @@ function StaffPage() {
                 <SelectContent>
                   {roleOptions.map((r) => (
                     <SelectItem key={r} value={r}>
-                      {r}
+                      {ROLE_LABELS[r]} — {ROLE_HINTS[r]}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -163,7 +177,7 @@ function StaffPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Transfer ownership</CardTitle>
+          <CardTitle className="text-base">Transfer admin ownership</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleTransfer} className="flex flex-col gap-4 sm:flex-row sm:items-end">
@@ -171,7 +185,7 @@ function StaffPage() {
               <label className="text-sm font-medium">New owner</label>
               <Select value={transferTarget} onValueChange={setTransferTarget}>
                 <SelectTrigger className="mt-1.5 w-full">
-                  <SelectValue placeholder="Select a staff or dealer user" />
+                  <SelectValue placeholder="Select a team member" />
                 </SelectTrigger>
                 <SelectContent>
                   {eligibleForTransfer.map((u) => (
@@ -188,7 +202,7 @@ function StaffPage() {
           </form>
           {eligibleForTransfer.length === 0 ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              Assign a staff or dealer role to another user before transferring ownership.
+              Assign a role to another user before transferring admin ownership.
             </p>
           ) : null}
         </CardContent>
@@ -212,7 +226,7 @@ function StaffPage() {
               {(staff ?? [])
                 .filter((u) => u.roles.length > 0)
                 .map((u) => {
-                  const isOwner = u.roles.some((r) => r.role === "owner");
+                  const isOwner = u.roles.some((r) => r.role === "admin");
                   return (
                     <tr key={u.user_id}>
                       <td className="py-3 font-medium">
@@ -226,7 +240,7 @@ function StaffPage() {
                         <div className="flex flex-wrap gap-1">
                           {u.roles.map((r) => (
                             <Badge key={r.roleId} variant="outline">
-                              {r.role}
+                              {ROLE_LABELS[r.role] ?? r.role}
                             </Badge>
                           ))}
                         </div>
@@ -234,7 +248,7 @@ function StaffPage() {
                       <td className="py-3 text-right">
                         <div className="flex justify-end gap-2">
                           {u.roles.map((r) =>
-                            r.role === "owner" ? null : (
+                            r.role === "admin" ? null : (
                               <Button
                                 key={r.roleId}
                                 variant="ghost"
@@ -246,7 +260,7 @@ function StaffPage() {
                               </Button>
                             ),
                           )}
-                          {!isOwner && ownerCount >= 1 ? (
+                          {!isOwner && adminCount >= 1 ? (
                             <Button
                               variant="ghost"
                               size="icon"
