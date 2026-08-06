@@ -38,9 +38,10 @@ export function ProductCard({ product }: { product: Product }) {
             <dd className="inline">{product.moq ?? "—"}</dd>
           </div>
         </dl>
-        <span className="mt-4 text-sm font-semibold text-primary group-hover:underline">
-          View specifications →
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors duration-200 group-hover:text-accent">
+          View specifications <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </span>
+
       </div>
     </Link>
   );
