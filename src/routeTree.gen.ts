@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CatalogueDotpdfRouteImport } from './routes/catalogue[.]pdf'
 import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DistributorRouteImport } from './routes/distributor'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as IndustriesRouteImport } from './routes/industries'
@@ -72,6 +73,11 @@ const CertificationsRoute = CertificationsRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DistributorRoute = DistributorRouteImport.update({
+  id: '/distributor',
+  path: '/distributor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/industries': typeof IndustriesRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/industries': typeof IndustriesRoute
@@ -255,6 +263,7 @@ export interface FileRoutesById {
   '/catalogue.pdf': typeof CatalogueDotpdfRoute
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
+  '/distributor': typeof DistributorRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/industries': typeof IndustriesRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/distributor'
     | '/faq'
     | '/gallery'
     | '/industries'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/distributor'
     | '/faq'
     | '/gallery'
     | '/industries'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/catalogue.pdf'
     | '/certifications'
     | '/contact'
+    | '/distributor'
     | '/faq'
     | '/gallery'
     | '/industries'
@@ -381,6 +393,7 @@ export interface RootRouteChildren {
   CatalogueDotpdfRoute: typeof CatalogueDotpdfRoute
   CertificationsRoute: typeof CertificationsRoute
   ContactRoute: typeof ContactRoute
+  DistributorRoute: typeof DistributorRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   IndustriesRoute: typeof IndustriesRoute
@@ -444,6 +457,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/distributor': {
+      id: '/distributor'
+      path: '/distributor'
+      fullPath: '/distributor'
+      preLoaderRoute: typeof DistributorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -639,6 +659,7 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogueDotpdfRoute: CatalogueDotpdfRoute,
   CertificationsRoute: CertificationsRoute,
   ContactRoute: ContactRoute,
+  DistributorRoute: DistributorRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   IndustriesRoute: IndustriesRoute,
