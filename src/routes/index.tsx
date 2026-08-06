@@ -92,7 +92,7 @@ function Home() {
             {[
               { label: "Head office", value: "Dubai, UAE" },
               { label: "Manufacturing", value: "Pakistan" },
-              { label: "Export markets", value: `${countries.length}+ countries` },
+              { label: "Export markets", value: "UAE, Middle East & Intl." },
               { label: "Product lines", value: `${categories.length} categories` },
             ].map((stat) => (
               <div key={stat.label} className="border border-border/25 bg-card/5 p-4 backdrop-blur">
@@ -128,7 +128,7 @@ function Home() {
             {
               icon: ShieldCheck,
               title: "Certified compliance",
-              body: "ISO 9001, CE, EN 388 and EN 407 documentation supplied with every shipment.",
+              body: "ISO 9001:2015, CE, EN 388, EN 420 and ASTM documentation supplied with every shipment.",
             },
             {
               icon: PackageCheck,
@@ -192,20 +192,27 @@ function Home() {
           <div>
             <p className="eyebrow">Client feedback</p>
             <h2 className="mt-2 text-2xl font-bold md:text-3xl">Trusted by importers and PPE brands</h2>
-            <ul className="mt-6 space-y-5">
-              {testimonials.map((t) => (
-                <li key={t.id} className="border-l-2 border-accent pl-4">
-                  <p className="text-sm leading-relaxed opacity-90">“{t.quote}”</p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.14em] opacity-70">
-                    {t.client_name} · {t.company} · {t.country}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            {testimonials.length ? (
+              <ul className="mt-6 space-y-5">
+                {testimonials.map((t) => (
+                  <li key={t.id} className="border-l-2 border-accent pl-4">
+                    <p className="text-sm leading-relaxed opacity-90">“{t.quote}”</p>
+                    <p className="mt-2 text-xs uppercase tracking-[0.14em] opacity-70">
+                      {[t.client_name, t.company, t.country].filter(Boolean).join(" · ")}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-6 max-w-md text-sm leading-relaxed opacity-80">
+                Buyer references are available on request. Contact our sales team and we will put you
+                in touch with existing customers in your market.
+              </p>
+            )}
           </div>
           <div>
             <p className="eyebrow">Export markets</p>
-            <h2 className="mt-2 text-2xl font-bold md:text-3xl">Shipping from Karachi port worldwide</h2>
+            <h2 className="mt-2 text-2xl font-bold md:text-3xl">Where we supply</h2>
             <ul className="mt-6 grid grid-cols-2 gap-2 text-sm opacity-90">
               {countries.map((c) => (
                 <li key={c} className="border border-border/25 px-3 py-2">
