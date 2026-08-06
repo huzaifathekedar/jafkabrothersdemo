@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
-import { Handshake, Globe2, PackageCheck, BadgeCheck } from "lucide-react";
+import { Handshake, Globe2, PackageCheck, BadgeCheck , Loader2 } from "lucide-react";
 import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -203,7 +203,13 @@ function DistributorPage() {
                 </div>
                 <div className="sm:col-span-2">
                   <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
-                    {submitting ? "Submitting…" : "Submit application"}
+                    {submitting ? (
+                      <>
+                        <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden /> Submitting…
+                      </>
+                    ) : (
+                      "Submit application"
+                    )}
                   </Button>
                 </div>
               </form>

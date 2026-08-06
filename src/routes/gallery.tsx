@@ -44,7 +44,7 @@ function Gallery() {
       <div className="container-page py-16">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <figure key={item.image_url} className="overflow-hidden surface-panel">
+            <figure key={item.image_url} className="zoom-frame surface-panel hover-lift">
               <img
                 src={item.image_url}
                 alt={item.title ?? "JAFKA Brothers facility"}

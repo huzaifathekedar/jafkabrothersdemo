@@ -7,15 +7,16 @@ export function ProductCard({ product }: { product: Product }) {
     <Link
       to="/products/$slug"
       params={{ slug: product.slug }}
-      className="group flex flex-col overflow-hidden surface-panel transition-shadow hover:shadow-lift"
+      className="group flex flex-col overflow-hidden surface-panel hover-lift"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         <img
           src={productImage(product)}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
+
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.is_new ? <Badge className="bg-accent text-accent-foreground">New</Badge> : null}
           {product.is_featured ? <Badge variant="secondary">Featured</Badge> : null}
@@ -37,9 +38,10 @@ export function ProductCard({ product }: { product: Product }) {
             <dd className="inline">{product.moq ?? "—"}</dd>
           </div>
         </dl>
-        <span className="mt-4 text-sm font-semibold text-primary group-hover:underline">
-          View specifications →
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors duration-200 group-hover:text-accent">
+          View specifications <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </span>
+
       </div>
     </Link>
   );

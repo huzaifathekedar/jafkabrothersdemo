@@ -128,7 +128,7 @@ function Manufacturing() {
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {images.length ? (
                     images.map((img) => (
-                      <figure key={img.id} className="overflow-hidden surface-panel">
+                      <figure key={img.id} className="zoom-frame surface-panel hover-lift">
                         <img
                           src={img.image_url}
                           alt={img.title ?? `${section.title} — JAFKA Brothers`}

@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck, Factory, Globe2, PackageCheck, Download } from
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
 import { SiteShell } from "@/components/site/SiteShell";
+import { Reveal } from "@/components/site/Reveal";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useSiteSettings } from "@/components/site/useSiteSettings";
 import {
@@ -110,11 +111,15 @@ function Home() {
               { label: "Manufacturing", value: "Pakistan" },
               { label: "Export markets", value: "UAE, Middle East & Intl." },
               { label: "Product lines", value: `${categories.length} categories` },
-            ].map((stat) => (
-              <div key={stat.label} className="border border-border/25 bg-card/5 p-4 backdrop-blur">
+            ].map((stat, i) => (
+              <Reveal
+                key={stat.label}
+                delay={i * 70}
+                className="border border-border/25 bg-card/5 p-4 backdrop-blur transition-colors duration-200 hover:border-accent/50"
+              >
                 <dt className="text-[11px] uppercase tracking-[0.16em] opacity-70">{stat.label}</dt>
                 <dd className="mt-2 font-display text-xl font-bold">{stat.value}</dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>
@@ -125,10 +130,14 @@ function Home() {
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Certified to
           </span>
-          {certifications.map((c) => (
-            <span key={c.id} className="font-display text-sm font-semibold text-primary">
+          {certifications.map((c, i) => (
+            <Reveal
+              key={c.id}
+              delay={i * 60}
+              className="font-display text-sm font-semibold text-primary transition-colors duration-200 hover:text-accent"
+            >
               {c.name}
-            </span>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -156,12 +165,12 @@ function Home() {
               title: "Export logistics",
               body: "FOB, CFR and DDP shipping with consolidated documentation for GCC importers.",
             },
-          ].map((item) => (
-            <div key={item.title}>
-              <item.icon className="h-7 w-7 text-accent" aria-hidden />
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={i * 80} className="group">
+              <item.icon className="h-7 w-7 text-accent transition-transform duration-300 ease-out group-hover:scale-110" aria-hidden />
               <h3 className="mt-4 font-display text-lg font-semibold">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -178,8 +187,10 @@ function Home() {
             </Button>
           </div>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {featured.map((p, i) => (
+              <Reveal key={p.id} delay={i * 80} className="flex">
+                <ProductCard product={p} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -189,16 +200,17 @@ function Home() {
         <p className="eyebrow">Categories</p>
         <h2 className="mt-2 text-2xl font-bold md:text-3xl">Four core safety glove lines</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              to="/products"
-              search={{ category: c.slug }}
-              className="surface-panel p-5 transition-shadow hover:shadow-lift"
-            >
-              <h3 className="font-display text-base font-semibold">{c.name}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{c.description}</p>
-            </Link>
+          {categories.map((c, i) => (
+            <Reveal key={c.id} delay={i * 70} className="flex">
+              <Link
+                to="/products"
+                search={{ category: c.slug }}
+                className="surface-panel hover-lift w-full p-5"
+              >
+                <h3 className="font-display text-base font-semibold">{c.name}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{c.description}</p>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -210,13 +222,13 @@ function Home() {
             <h2 className="mt-2 text-2xl font-bold md:text-3xl">Trusted by importers and PPE brands</h2>
             {testimonials.length ? (
               <ul className="mt-6 space-y-5">
-                {testimonials.map((t) => (
-                  <li key={t.id} className="border-l-2 border-accent pl-4">
+                {testimonials.map((t, i) => (
+                  <Reveal as="li" key={t.id} delay={i * 70} className="border-l-2 border-accent pl-4">
                     <p className="text-sm leading-relaxed opacity-90">“{t.quote}”</p>
                     <p className="mt-2 text-xs uppercase tracking-[0.14em] opacity-70">
                       {[t.client_name, t.company, t.country].filter(Boolean).join(" · ")}
                     </p>
-                  </li>
+                  </Reveal>
                 ))}
               </ul>
             ) : (
@@ -230,10 +242,15 @@ function Home() {
             <p className="eyebrow">Export markets</p>
             <h2 className="mt-2 text-2xl font-bold md:text-3xl">Where we supply</h2>
             <ul className="mt-6 grid grid-cols-2 gap-2 text-sm opacity-90">
-              {countries.map((c) => (
-                <li key={c} className="border border-border/25 px-3 py-2">
+              {countries.map((c, i) => (
+                <Reveal
+                  as="li"
+                  key={c}
+                  delay={i * 60}
+                  className="border border-border/25 px-3 py-2 transition-colors duration-200 hover:border-accent/60"
+                >
                   {c}
-                </li>
+                </Reveal>
               ))}
             </ul>
             <Button asChild className="mt-8">

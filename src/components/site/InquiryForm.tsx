@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -128,7 +129,15 @@ export function InquiryForm({
       </div>
       <div className="sm:col-span-2">
         <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
-          {submitting ? "Sending…" : type === "quote" ? "Request Quote" : "Send Inquiry"}
+          {submitting ? (
+            <>
+              <Loader2 className="mr-1 h-4 w-4 animate-spin" aria-hidden /> Sending…
+            </>
+          ) : type === "quote" ? (
+            "Request Quote"
+          ) : (
+            "Send Inquiry"
+          )}
         </Button>
       </div>
     </form>
