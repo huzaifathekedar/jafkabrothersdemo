@@ -71,6 +71,21 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <a href="/catalogue.pdf" className="hover:underline" target="_blank" rel="noopener">
+                Download PDF Catalogue
+              </a>
+            </li>
+            <li>
+              <Link to="/trade-information" className="hover:underline">
+                Trade &amp; Shipping Info
+              </Link>
+            </li>
+            <li>
+              <Link to="/distributor" className="hover:underline">
+                Become a Distributor
+              </Link>
+            </li>
+            <li>
               <Link to="/faq" className="hover:underline">
                 FAQ
               </Link>
@@ -80,6 +95,12 @@ export function Footer() {
                 Request a Quote
               </Link>
             </li>
+          </ul>
+
+          <div className="mt-6 font-display text-sm font-semibold uppercase tracking-[0.16em]">
+            Legal
+          </div>
+          <ul className="mt-4 space-y-2 text-sm opacity-85">
             <li>
               <Link to="/privacy" className="hover:underline">
                 Privacy Policy
@@ -92,11 +113,22 @@ export function Footer() {
             </li>
             <li>
               <Link to="/shipping" className="hover:underline">
-                Shipping &amp; Returns
+                Shipping Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/returns" className="hover:underline">
+                Return &amp; Refund Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/cookies" className="hover:underline">
+                Cookie Policy
               </Link>
             </li>
           </ul>
         </div>
+
 
         <div>
           <div className="font-display text-sm font-semibold uppercase tracking-[0.16em]">
