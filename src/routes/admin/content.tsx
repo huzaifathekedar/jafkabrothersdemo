@@ -74,7 +74,12 @@ const configs: Record<TableKey, { label: string; fields: FieldDef[]; defaults: R
     label: "Gallery",
     fields: [
       { key: "title", label: "Title", type: "text" },
-      { key: "category", label: "Category", type: "text", required: true },
+      {
+        key: "category",
+        label: "Category (factory, production_line, machinery, warehouse, office, team)",
+        type: "text",
+        required: true,
+      },
       { key: "image_url", label: "Image URL", type: "text", required: true },
       { key: "sort_order", label: "Sort order", type: "number" },
     ],
