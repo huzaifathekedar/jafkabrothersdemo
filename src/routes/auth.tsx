@@ -18,7 +18,7 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Secure staff sign in for the JAFKA Brothers admin dashboard." },
     ],
   }),
-  validateSearch: (s: Record<string, unknown>): { next?: string } => ({
+  validateSearch: (s: Record<string, unknown>): { next?: string | undefined } => ({
     next:
       typeof s['next'] === "string" && s['next'].startsWith("/") && !s['next'].startsWith("//")
         ? s['next']
