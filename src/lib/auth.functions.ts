@@ -7,7 +7,7 @@ export const ownerExists = createServerFn({ method: "GET" }).handler(async () =>
   const { count, error } = await supabaseAdmin
     .from("user_roles")
     .select("*", { count: "exact", head: true })
-    .eq("role", "owner");
+    .eq("role", "admin");
   if (error) throw new Error(error.message);
   return (count ?? 0) > 0;
 });
@@ -28,7 +28,7 @@ export const signUpOwner = createServerFn({ method: "POST" })
     const { count, error: countError } = await supabaseAdmin
       .from("user_roles")
       .select("*", { count: "exact", head: true })
-      .eq("role", "owner");
+      .eq("role", "admin");
     if (countError) throw new Error(countError.message);
     if ((count ?? 0) > 0) throw new Error("An owner account already exists. Please sign in.");
 
@@ -42,7 +42,7 @@ export const signUpOwner = createServerFn({ method: "POST" })
 
     const { error: roleError } = await supabaseAdmin.from("user_roles").insert({
       user_id: authData.user.id,
-      role: "owner",
+      role: "admin",
     });
     if (roleError) throw new Error(roleError.message);
 
