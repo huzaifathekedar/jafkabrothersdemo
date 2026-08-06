@@ -127,6 +127,7 @@ function ProductFormPage() {
         packaging: form.packaging || null,
         moq: form.moq || null,
         lead_time: form.lead_time || null,
+        manufacturing_capacity: form.manufacturing_capacity || null,
       };
       await save({ data: payload });
       toast.success(isNew ? "Product created." : "Product updated.");
@@ -265,10 +266,29 @@ function ProductFormPage() {
                 onChange={(e) => update("colors", arrayValue(e.target.value))}
               />
             </div>
+            <div>
+              <Label htmlFor="manufacturing_capacity">Manufacturing capacity</Label>
+              <Input
+                id="manufacturing_capacity"
+                placeholder="e.g. 50,000 pairs per month"
+                value={form.manufacturing_capacity}
+                onChange={(e) => update("manufacturing_capacity", e.target.value)}
+              />
+            </div>
+            <div>
+              <Label htmlFor="export_countries">Export countries (comma separated)</Label>
+              <Input
+                id="export_countries"
+                placeholder="UAE, Pakistan, Middle East"
+                value={form.export_countries.join(", ")}
+                onChange={(e) => update("export_countries", arrayValue(e.target.value))}
+              />
+            </div>
             <div className="md:col-span-2">
               <Label htmlFor="certifications">Certifications (comma separated)</Label>
               <Input
                 id="certifications"
+                placeholder="ISO 9001:2015, CE Marking, EN 388, EN 420, ASTM"
                 value={form.certifications.join(", ")}
                 onChange={(e) => update("certifications", arrayValue(e.target.value))}
               />
