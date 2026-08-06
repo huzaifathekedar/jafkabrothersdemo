@@ -1,5 +1,8 @@
 import { createFileRoute, Link, Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getMyRole } from "@/lib/auth.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
@@ -37,32 +40,38 @@ export const Route = createFileRoute("/admin")({
   component: AdminLayout,
 });
 
-const nav = [
-  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/admin/products", label: "Products", icon: Package },
-  { to: "/admin/categories", label: "Categories", icon: Layers },
-  { to: "/admin/inquiries", label: "Inquiries", icon: Inbox },
-  { to: "/admin/site-settings", label: "Site settings", icon: Settings },
-  { to: "/admin/content", label: "Content", icon: FileText },
-  { to: "/admin/media", label: "Media", icon: Image },
-  { to: "/admin/staff", label: "Staff", icon: Users },
-  { to: "/admin/account", label: "Account", icon: UserCircle },
+type Role = "admin" | "sales" | "product_manager" | "content_editor";
+
+const nav: { to: string; label: string; icon: typeof LayoutDashboard; roles: Role[] }[] = [
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "sales", "product_manager", "content_editor"] },
+  { to: "/admin/products", label: "Products", icon: Package, roles: ["admin", "product_manager"] },
+  { to: "/admin/categories", label: "Categories", icon: Layers, roles: ["admin", "product_manager"] },
+  { to: "/admin/inquiries", label: "Inquiries", icon: Inbox, roles: ["admin", "sales", "product_manager"] },
+  { to: "/admin/site-settings", label: "Site settings", icon: Settings, roles: ["admin", "content_editor"] },
+  { to: "/admin/content", label: "Content", icon: FileText, roles: ["admin", "content_editor"] },
+  { to: "/admin/media", label: "Media", icon: Image, roles: ["admin", "content_editor", "product_manager"] },
+  { to: "/admin/staff", label: "Staff", icon: Users, roles: ["admin"] },
+  { to: "/admin/account", label: "Account", icon: UserCircle, roles: ["admin", "sales", "product_manager", "content_editor"] },
 ];
 
 function AdminLayout() {
   const { signOut, user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const fetchRole = useServerFn(getMyRole);
+  const { data: roleData } = useQuery({ queryKey: ["my-role"], queryFn: fetchRole });
+  const role = (roleData?.role ?? null) as Role | null;
+  const visibleNav = role ? nav.filter((item) => item.roles.includes(role)) : nav;
 
   const renderNav = () => (
     <nav className="flex flex-col gap-1 p-3">
-      {nav.map((item) => {
+      {visibleNav.map((item) => {
         const Icon = item.icon;
         const active = location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
         return (
           <Link
             key={item.to}
-            to={item.to}
+            to={item.to as string}
             onClick={() => setMobileOpen(false)}
             className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
               active
