@@ -89,9 +89,24 @@ function Products() {
         image="/images/qc.jpg"
       />
 
+      <div className="container-page pt-8">
+        <div className="surface-panel flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-display text-base font-bold">Download the product catalogue</h2>
+            <p className="text-sm text-muted-foreground">
+              A PDF of our current glove range with specifications, MOQ and lead times.
+            </p>
+          </div>
+          <Button asChild onClick={() => trackEvent("catalogue_download", { source: "products_page" })}>
+            <a href="/catalogue.pdf" target="_blank" rel="noopener">
+              <Download className="mr-2 h-4 w-4" aria-hidden /> Download Catalogue (PDF)
+            </a>
+          </Button>
+        </div>
+      </div>
+
       <div className="container-page py-10">
-        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <aside className="space-y-6">
+
             <div>
               <label htmlFor="product-search" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                 Search
