@@ -210,8 +210,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   factory_location: "Pakistan",
   working_hours: "Monday - Saturday, 9:00 AM - 6:00 PM GST (UTC+4)",
   map_embed_url: "https://www.google.com/maps?q=Dubai%2C%20United%20Arab%20Emirates&output=embed",
-  years_in_business: "10",
-  annual_capacity: "5,000,000 pairs",
 };
 
 export const FALLBACK_IMAGE = "/images/qc.jpg";
