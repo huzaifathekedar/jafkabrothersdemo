@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { Search, Download } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { SiteShell, PageHero } from "@/components/site/SiteShell";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Input } from "@/components/ui/input";
@@ -106,6 +107,9 @@ function Products() {
       </div>
 
       <div className="container-page py-10">
+        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <aside className="space-y-6">
+
 
             <div>
               <label htmlFor="product-search" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
