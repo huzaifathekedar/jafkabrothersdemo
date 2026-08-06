@@ -49,14 +49,17 @@ export const signUpOwner = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+const ROLE_PRIORITY = ["admin", "product_manager", "content_editor", "sales"] as const;
+
 export const getMyRole = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data, error } = await context.supabase
       .from("user_roles")
       .select("role")
-      .eq("user_id", context.userId)
-      .single();
-    if (error) return { role: null as string | null };
-    return { role: data.role as string };
+      .eq("user_id", context.userId);
+    if (error || !data || data.length === 0) return { role: null as string | null };
+    const roles = data.map((r) => r.role as string);
+    const best = ROLE_PRIORITY.find((r) => roles.includes(r)) ?? roles[0]!;
+    return { role: best as string };
   });
