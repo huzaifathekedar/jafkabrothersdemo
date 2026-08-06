@@ -287,7 +287,7 @@ export const listStaff = createServerFn({ method: "GET" })
 
 const roleSchema = z.object({
   user_id: z.string().uuid(),
-  role: z.enum(["owner", "staff", "dealer"]),
+  role: z.enum(["admin", "sales", "product_manager", "content_editor"]),
 });
 
 export const assignRole = createServerFn({ method: "POST" })
