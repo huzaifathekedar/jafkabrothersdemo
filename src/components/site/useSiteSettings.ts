@@ -17,8 +17,6 @@ export type KnownSettings = {
   factory_location: string;
   working_hours: string;
   map_embed_url: string;
-  years_in_business: string;
-  annual_capacity: string;
   export_countries: string;
   catalog_pdf_url: string;
 };

@@ -46,6 +46,8 @@ const productSchema = z.object({
   packaging: z.string().nullable().default(null),
   moq: z.string().nullable().default(null),
   lead_time: z.string().nullable().default(null),
+  manufacturing_capacity: z.string().nullable().default(null),
+  export_countries: z.array(z.string()).default([]),
   oem_available: z.boolean().default(true),
   is_featured: z.boolean().default(false),
   is_new: z.boolean().default(false),

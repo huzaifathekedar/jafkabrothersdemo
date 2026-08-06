@@ -28,6 +28,8 @@ export type Product = {
   packaging: string | null;
   moq: string | null;
   lead_time: string | null;
+  manufacturing_capacity: string | null;
+  export_countries: string[];
   oem_available: boolean;
   is_featured: boolean;
   is_new: boolean;
@@ -194,8 +196,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   legal_name: "Gulfam Furqan Goods Wholesale LLC",
   tagline:
     "Trusted supplier and manufacturer of industrial safety gloves for UAE and international markets.",
-  export_countries:
-    "United Arab Emirates, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain, United Kingdom, Germany, United States",
+  export_countries: "UAE, Pakistan, Middle East & International",
   catalog_pdf_url: "",
   sales_manager: "Gulfam Ali",
   sales_email: "Gulfamali025@gmail.com",
@@ -209,8 +210,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   factory_location: "Pakistan",
   working_hours: "Monday - Saturday, 9:00 AM - 6:00 PM GST (UTC+4)",
   map_embed_url: "https://www.google.com/maps?q=Dubai%2C%20United%20Arab%20Emirates&output=embed",
-  years_in_business: "10",
-  annual_capacity: "5,000,000 pairs",
 };
 
 export const FALLBACK_IMAGE = "/images/qc.jpg";
