@@ -87,6 +87,8 @@ function ProductFormPage() {
         packaging: existing.packaging ?? "",
         moq: existing.moq ?? "",
         lead_time: existing.lead_time ?? "",
+        manufacturing_capacity: existing.manufacturing_capacity ?? "",
+        export_countries: existing.export_countries ?? [],
         oem_available: existing.oem_available ?? true,
         is_featured: existing.is_featured ?? false,
         is_new: existing.is_new ?? false,
