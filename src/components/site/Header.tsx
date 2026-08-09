@@ -58,10 +58,7 @@ export function Header() {
 
       <div className="border-b border-border bg-card/95 backdrop-blur">
         <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3">
-          <Link to="/" className="group flex min-w-0 items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-primary font-display text-lg font-bold text-primary-foreground transition-transform duration-200 ease-out group-hover:scale-105">
-              JB
-            </span>
+          <Link to="/" className="group flex min-w-0 items-center">
             <span className="min-w-0">
               <span className="block truncate font-display text-lg font-bold leading-tight text-foreground">
                 {settings.company_name}
